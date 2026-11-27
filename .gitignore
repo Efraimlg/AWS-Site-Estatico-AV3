@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+.aws/
+.env
+.env.*
+*.pem
+*.key
+*_credentials*.csv
+node_modules/
+__pycache__/

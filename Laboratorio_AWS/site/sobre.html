@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Objetivos, arquitetura e experimentos do laboratório de Cloud Computing de Efraim.">
+  <title>Sobre o projeto | Efraim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header container">
+    <a class="brand" href="index.html" aria-label="Efraim, início"><span class="brand-mark" aria-hidden="true">E.</span><span>Efraim<span class="brand-caption">Engenharia de Software</span></span></a>
+    <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="sobre.html" aria-current="page">Sobre o projeto</a></nav>
+  </header>
+  <main id="conteudo" class="container about">
+    <p class="eyebrow">POR TRÁS DA PÁGINA</p><h1>Pequeno no tamanho.<br><span>Grande no aprendizado.</span></h1>
+    <p class="intro">Sou Efraim e este é meu projeto da disciplina de Cloud Computing. A proposta é publicar um site estático e compreender o caminho entre o visitante, os servidores e os arquivos.</p>
+    <div class="about-grid"><section aria-labelledby="objetivo"><h2 id="objetivo">O que a arquitetura ensina</h2><p>Os arquivos ficam em um bucket S3 privado. As instâncias usam um papel IAM com permissão de leitura, sem guardar chaves de acesso, para copiá-los pelo endpoint de gateway do S3.</p><p>O Apache atende a partir desses arquivos locais. As duas instâncias não possuem IP público: recebem as visitas encaminhadas pelo Application Load Balancer nas sub-redes públicas.</p><p>O NAT Gateway permite a saída necessária à instalação de pacotes e à comunicação com serviços de gerenciamento.</p></section>
+    <aside class="project-facts" aria-label="Dados do projeto"><p class="eyebrow">FICHA DO PROJETO</p><dl><dt>Autor</dt><dd>Efraim</dd><dt>Conteúdo</dt><dd>HTML e CSS</dd><dt>Servidor</dt><dd>Apache · Amazon Linux 2023</dd><dt>Região</dt><dd>Virgínia do Norte · us-east-1</dd><dt>Princípio</dt><dd>Acesso mínimo necessário</dd></dl></aside></div>
+    <section class="experiments" aria-labelledby="experimentos"><p class="eyebrow">VALIDAÇÃO NA PRÁTICA</p><h2 id="experimentos">Quatro experimentos para entender a nuvem</h2><ul class="experiment-list"><li><h3>Distribuição das visitas</h3><p>Consultar servidor.txt várias vezes para identificar quais instâncias estão atendendo.</p></li><li><h3>Atualização do conteúdo</h3><p>Alterar o HTML no S3 e sincronizar uma instância por vez para observar versões diferentes.</p></li><li><h3>Caminho privado até o S3</h3><p>Restringir temporariamente a política do endpoint e observar a tentativa de download de um arquivo novo.</p></li><li><h3>Indisponibilidade de um servidor</h3><p>Parar o Apache em uma instância e acompanhar os health checks e a continuidade do atendimento.</p></li></ul><p class="architecture-note">Esses são os testes propostos pelo projeto. Os resultados e as evidências são registrados separadamente, após a execução no ambiente AWS.</p></section>
+    <a class="button" href="index.html">Voltar ao início</a>
+  </main>
+  <footer class="site-footer container"><p>Efraim · Projeto acadêmico</p><p>Cloud Computing · Engenharia de Software</p></footer>
+</body>
+</html>

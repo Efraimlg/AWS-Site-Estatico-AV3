@@ -1,0 +1,338 @@
+Observação da interface AWS em 27/11/2026, 00:43:15 BRT. Fatura estimada e pendente, sem garantia de valores finais.
+															1317 text Sua conta do plano gratuito não é cobrada
+															1318 text Os créditos cobrem os custos do seu plano gratuito. Seu acesso gratuito aos serviços da AWS terminará quando o período do seu plano gratuito expirar ou quando você tiver esgotado todos os créditos.
+																1220 text Bills is now available on the AWS Console Mobile App
+																1221 text View your Bills while on the go using the AWS Console Mobile App on iOS or Android.
+												1224 text (título) Faturas
+												1225 text 
+												1233 text Tempo de atualização da página:
+												1234 text sexta-feira, 27 de novembro de 2026 às 0:43:15 BRT
+												1235 text (título) Resumo da fatura estimada da AWS
+												1236 text 
+												1239 text Total de cobranças e informações de pagamento
+														1295 text ID da conta
+													1296 text (título) 485974700825
+														1298 text Período de faturamento
+													1300 text (título) 1 de novembro - 30 de novembro de 2026
+														1302 text Status da fatura
+													1304 text (título) Pendente
+														1307 text Provedor de serviços
+													1308 text (título) Amazon AWS Serviços Brasil Ltda.
+														1310 text Total em USD
+													1311 text (título) USD 0,00
+												1242 text (título) Total geral estimado:
+													1313 text (título) USD 0,00
+												1246 text (título) Informações de pagamento
+												1248 text 
+												1322 text (título) Maior custo estimado por provedor de serviços
+												1323 text 
+													1326 text Amazon AWS Serviços Brasil Ltda.
+												1382 text Visualizando Amazon AWS Serviços Brasil Ltda.
+												1438 text Maior gasto com serviços
+												1439 text (título) USD 0,00
+												1440 text Tendência em comparação com o mês anterior
+												1441 text Não há dados a serem exibidos.
+												1442 text Nome do serviço
+												1443 text Elastic Load Balancing
+												1444 text Maior gasto na região da AWS
+												1445 text (título) USD 1,51
+												1446 text Tendência em comparação com o mês anterior
+												1447 text Não há dados a serem exibidos.
+												1448 text Nome da região
+												1449 text US East (N. Virginia)
+													1339 text (título) Amazon AWS Serviços Brasil Ltda. cobranças por serviço
+													1340 text 
+													1344 text Total de serviços ativos
+													1345 text 11
+													1346 text Cobranças totais de serviços pré-impostos em USD
+																1384 data item (item) Recolher item CloudFormation
+																1386 data item (item)
+																1387 data item (item) USD 0,00
+																1452 data item (item) Recolher item US East (N. Virginia)
+																1457 data item (item)
+																1458 data item (item) USD 0,00
+																1460 data item (item) Recolher item AWS CloudFormation ProcessResourceHandlers
+																1465 data item (item)
+																1466 data item (item) USD 0,00
+																1468 data item (item) USD 0.0 per Operations for Resource-Invocation-Count:ProcessResourceHandlers usage
+																1471 data item (item) 81 Count
+																1472 data item (item) USD 0,00
+																1389 data item (item) Recolher item Data Transfer
+																1391 data item (item)
+																1392 data item (item) USD 0,00
+																1475 data item (item) Recolher item US East (N. Virginia)
+																1480 data item (item)
+																1481 data item (item) USD 0,00
+																1483 data item (item) Recolher item AWS Data Transfer USE1-APE1-AWS-In-Bytes
+																1489 data item (item)
+																1490 data item (item) USD 0,00
+																1492 data item (item) USD0.0 per GB for in Asia Pacific (Hong Kong)
+																1497 data item (item) 0 GB
+																1498 data item (item) USD 0,00
+																1500 data item (item) Recolher item AWS Data Transfer USE1-APN1-AWS-In-Bytes
+																1506 data item (item)
+																1507 data item (item) USD 0,00
+																1509 data item (item) $0.00 per GB - US East (Northern Virginia) data transfer from Asia Pacific (Tokyo)
+																1514 data item (item) 0 GB
+																1515 data item (item) USD 0,00
+																1517 data item (item) Recolher item AWS Data Transfer USE1-APS1-AWS-In-Bytes
+																1523 data item (item)
+																1524 data item (item) USD 0,00
+																1526 data item (item) $0.00 per GB - US East (Northern Virginia) data transfer from Asia Pacific (Singapore)
+																1531 data item (item) 0 GB
+																1532 data item (item) USD 0,00
+																1534 data item (item) Recolher item AWS Data Transfer USE1-APS2-AWS-In-Bytes
+																1540 data item (item)
+																1541 data item (item) USD 0,00
+																1543 data item (item) $0.00 per GB - US East (Northern Virginia) data transfer from Asia Pacific (Sydney)
+																1548 data item (item) 0 GB
+																1549 data item (item) USD 0,00
+																1551 data item (item) Recolher item AWS Data Transfer USE1-APS4-AWS-In-Bytes
+																1557 data item (item)
+																1558 data item (item) USD 0,00
+																1560 data item (item) $0.00 per GB - US East (Northern Virginia) data transfer from Asia Pacific (Jakarta)
+																1565 data item (item) 0 GB
+																1566 data item (item) USD 0,00
+																1568 data item (item) Recolher item AWS Data Transfer USE1-APS5-AWS-In-Bytes
+																1574 data item (item)
+																1575 data item (item) USD 0,00
+																1577 data item (item) $0.00 per GB - US East (Northern Virginia) data transfer from Asia Pacific (Hyderabad)
+																1582 data item (item) 0 GB
+																1583 data item (item) USD 0,00
+																1585 data item (item) Recolher item AWS Data Transfer USE1-CAN1-AWS-In-Bytes
+																1591 data item (item)
+																1592 data item (item) USD 0,00
+																1594 data item (item) $0.00 per GB - US East (Northern Virginia) data transfer from Canada (Central)
+																1599 data item (item) 0 GB
+																1600 data item (item) USD 0,00
+																1602 data item (item) Recolher item AWS Data Transfer USE1-EUC1-AWS-In-Bytes
+																1608 data item (item)
+																1609 data item (item) USD 0,00
+																1611 data item (item) $0.00 per GB - US East (Northern Virginia) data transfer from EU (Germany)
+																1616 data item (item) 0 GB
+																1617 data item (item) USD 0,00
+																1619 data item (item) Recolher item AWS Data Transfer USE1-EUS1-AWS-In-Bytes
+																1625 data item (item)
+																1626 data item (item) USD 0,00
+																1628 data item (item) USD 0 per GB for USE1-EUS1-AWS-In-Bytes in EU (Milan)
+																1633 data item (item) 0 GB
+																1634 data item (item) USD 0,00
+																1636 data item (item) Recolher item AWS Data Transfer USE1-UGW1-AWS-In-Bytes
+																1642 data item (item)
+																1643 data item (item) USD 0,00
+																1645 data item (item) $0.00 per GB - US East (Northern Virginia) data transfer from AWS GovCloud (US)
+																1650 data item (item) 0 GB
+																1651 data item (item) USD 0,00
+																1653 data item (item) Recolher item AWS Data Transfer USE1-USE2-AWS-In-Bytes
+																1659 data item (item)
+																1660 data item (item) USD 0,00
+																1662 data item (item) $0.00 per GB - US East (Northern Virginia) data transfer from US East (Ohio)
+																1667 data item (item) 0 GB
+																1668 data item (item) USD 0,00
+																1670 data item (item) Recolher item AWS Data Transfer USE1-USE2-AWS-Out-Bytes
+																1676 data item (item)
+																1677 data item (item) USD 0,00
+																1679 data item (item) $0.01 per GB - US East (Northern Virginia) data transfer to US East (Ohio)
+																1684 data item (item) 0 GB
+																1685 data item (item) USD 0,00
+																1687 data item (item) Recolher item AWS Data Transfer USE1-USW2-AWS-In-Bytes
+																1693 data item (item)
+																1694 data item (item) USD 0,00
+																1696 data item (item) $0.00 per GB - US East (Northern Virginia) data transfer from US West (Oregon)
+																1701 data item (item) 0 GB
+																1702 data item (item) USD 0,00
+																1704 data item (item) Recolher item Bandwidth
+																1710 data item (item)
+																1711 data item (item) USD 0,00
+																1713 data item (item) $0.000 per GB - data transfer in per month
+																1717 data item (item) 0,001 GB
+																1718 data item (item) USD 0,00
+																1720 data item (item) $0.000 per GB - data transfer out under the monthly global free tier
+																1724 data item (item) 0 GB
+																1725 data item (item) USD 0,00
+																1727 data item (item) $0.000 per GB - regional data transfer under the monthly global free tier
+																1731 data item (item) 0,009 GB
+																1732 data item (item) USD 0,00
+																1734 data item (item) Recolher item US West (Oregon)
+																1739 data item (item)
+																1740 data item (item) USD 0,00
+																1742 data item (item) Recolher item AWS Data Transfer USW2-USE1-AWS-Out-Bytes
+																1747 data item (item)
+																1748 data item (item) USD 0,00
+																1750 data item (item) $0.02 per GB - US West (Oregon) data transfer to US East (Northern Virginia)
+																1753 data item (item) 0 GB
+																1754 data item (item) USD 0,00
+																1394 data item (item) Recolher item Elastic Compute Cloud
+																1396 data item (item)
+																1397 data item (item) USD 0,00
+																1757 data item (item) Recolher item No Region
+																1762 data item (item)
+																1763 data item (item) -USD 0,95
+																1765 data item (item) Recolher item
+																1771 data item (item)
+																1772 data item (item) -USD 0,95
+																1774 data item (item) AWS Free Tier
+																1778 data item (item) Crédito
+																1779 data item (item) -USD 0,95
+																1781 data item (item) Recolher item US East (N. Virginia)
+																1786 data item (item)
+																1787 data item (item) USD 0,95
+																1789 data item (item) Recolher item Amazon Elastic Compute Cloud NatGateway
+																1794 data item (item)
+																1795 data item (item) USD 0,68
+																1797 data item (item) $0.045 per GB Data Processed by NAT Gateways
+																1801 data item (item) 0,009 GB
+																1802 data item (item) USD 0,00
+																1804 data item (item) $0.045 per NAT Gateway Hour
+																1808 data item (item) 15 Hrs
+																1809 data item (item) USD 0,68
+																1811 data item (item) Recolher item Amazon Elastic Compute Cloud running Linux/UNIX
+																1816 data item (item)
+																1817 data item (item) USD 0,25
+																1819 data item (item) $0.0104 per On Demand Linux t3.micro Instance Hour
+																1823 data item (item) 24 Hrs
+																1824 data item (item) USD 0,25
+																1826 data item (item) Recolher item EBS
+																1831 data item (item)
+																1832 data item (item) USD 0,02
+																1834 data item (item) $0.08 per GB-month of General Purpose (gp3) provisioned storage - US East (N. Virginia)
+																1837 data item (item) 0,222 GB-Mo
+																1838 data item (item) USD 0,02
+																1399 data item (item) Recolher item Elastic Load Balancing
+																1401 data item (item)
+																1402 data item (item) USD 0,00
+																1841 data item (item) Recolher item No Region
+																1846 data item (item)
+																1847 data item (item) -USD 0,34
+																1849 data item (item) Recolher item
+																1855 data item (item)
+																1856 data item (item) -USD 0,34
+																1858 data item (item) AWS Free Tier
+																1862 data item (item) Crédito
+																1863 data item (item) -USD 0,34
+																1865 data item (item) Recolher item US East (N. Virginia)
+																1870 data item (item)
+																1871 data item (item) USD 0,34
+																1873 data item (item) Recolher item Elastic Load Balancing - Application
+																1878 data item (item)
+																1879 data item (item) USD 0,34
+																1881 data item (item) $0.008 per used Application load balancer capacity unit-hour (or partial hour)
+																1884 data item (item) 0,004 LCU-Hrs
+																1885 data item (item) USD 0,00
+																1887 data item (item) $0.0225 per Application LoadBalancer-hour (or partial hour)
+																1890 data item (item) 15 Hrs
+																1891 data item (item) USD 0,34
+																1404 data item (item) Recolher item Glue
+																1406 data item (item)
+																1407 data item (item) USD 0,00
+																1894 data item (item) Recolher item US East (N. Virginia)
+																1899 data item (item)
+																1900 data item (item) USD 0,00
+																1902 data item (item) Recolher item AWS Glue Request
+																1907 data item (item)
+																1908 data item (item) USD 0,00
+																1910 data item (item) $0 for AWS Glue Data Catalog requests under the free tier
+																1913 data item (item) 2 Request
+																1914 data item (item) USD 0,00
+																1409 data item (item) Recolher item Key Management Service
+																1411 data item (item)
+																1412 data item (item) USD 0,00
+																1917 data item (item) Recolher item US East (N. Virginia)
+																1922 data item (item)
+																1923 data item (item) USD 0,00
+																1925 data item (item) Recolher item AWS Key Management Service us-east-1-KMS-Requests
+																1930 data item (item)
+																1931 data item (item) USD 0,00
+																1933 data item (item) $0.00 per request - Monthly Global Free Tier for KMS requests
+																1936 data item (item) 9 Requests
+																1937 data item (item) USD 0,00
+																1414 data item (item) Recolher item Secrets Manager
+																1416 data item (item)
+																1417 data item (item) USD 0,00
+																1940 data item (item) Recolher item US East (N. Virginia)
+																1945 data item (item)
+																1946 data item (item) USD 0,00
+																1948 data item (item) Recolher item AWS Secrets Manager USE1-AWSSecretsManagerAPIRequest
+																1953 data item (item)
+																1954 data item (item) USD 0,00
+																1956 data item (item) $0.05 per 10000 API Requests
+																1959 data item (item) 1 API Requests
+																1960 data item (item) USD 0,00
+																1419 data item (item) Recolher item Simple Notification Service
+																1421 data item (item)
+																1422 data item (item) USD 0,00
+																1963 data item (item) Recolher item US East (N. Virginia)
+																1968 data item (item)
+																1969 data item (item) USD 0,00
+																1971 data item (item) Recolher item Amazon Simple Notification Service Requests-Tier1
+																1976 data item (item)
+																1977 data item (item) USD 0,00
+																1979 data item (item) First 1,000,000 Amazon SNS API Requests per month are free
+																1982 data item (item) 1 Requests
+																1983 data item (item) USD 0,00
+																1424 data item (item) Recolher item Simple Queue Service
+																1426 data item (item)
+																1427 data item (item) USD 0,00
+																1986 data item (item) Recolher item US East (N. Virginia)
+																1991 data item (item)
+																1992 data item (item) USD 0,00
+																1994 data item (item) Recolher item Amazon Simple Queue Service Requests-RBP
+																1999 data item (item)
+																2000 data item (item) USD 0,00
+																2002 data item (item) First 1,000,000 Amazon SQS Requests per month are free
+																2005 data item (item) 1 Requests
+																2006 data item (item) USD 0,00
+																1429 data item (item) Recolher item Simple Storage Service
+																1431 data item (item)
+																1432 data item (item) USD 0,00
+																2009 data item (item) Recolher item US East (N. Virginia)
+																2014 data item (item)
+																2015 data item (item) USD 0,00
+																2017 data item (item) Recolher item Amazon Simple Storage Service Requests-Tier1
+																2023 data item (item)
+																2024 data item (item) USD 0,00
+																2026 data item (item) $0.005 per 1,000 PUT, COPY, POST, or LIST requests
+																2031 data item (item) 50 Requests
+																2032 data item (item) USD 0,00
+																2034 data item (item) Recolher item Amazon Simple Storage Service Requests-Tier2
+																2040 data item (item)
+																2041 data item (item) USD 0,00
+																2043 data item (item) $0.004 per 10,000 GET and all other requests
+																2047 data item (item) 180 Requests
+																2048 data item (item) USD 0,00
+																2050 data item (item) Recolher item US West (Oregon)
+																2055 data item (item)
+																2056 data item (item) USD 0,00
+																2058 data item (item) Recolher item Amazon Simple Storage Service USW2-Requests-Tier1
+																2063 data item (item)
+																2064 data item (item) USD 0,00
+																2066 data item (item) $0.005 per 1,000 PUT, COPY, POST, or LIST requests
+																2069 data item (item) 1 Requests
+																2070 data item (item) USD 0,00
+																1434 data item (item) Recolher item Virtual Private Cloud
+																1436 data item (item)
+																1437 data item (item) USD 0,00
+																2073 data item (item) Recolher item No Region
+																2078 data item (item)
+																2079 data item (item) -USD 0,22
+																2081 data item (item) Recolher item
+																2087 data item (item)
+																2088 data item (item) -USD 0,22
+																2090 data item (item) AWS Free Tier
+																2094 data item (item) Crédito
+																2095 data item (item) -USD 0,22
+																2097 data item (item) Recolher item US East (N. Virginia)
+																2102 data item (item)
+																2103 data item (item) USD 0,22
+																2105 data item (item) Recolher item Amazon Virtual Private Cloud Public IPv4 Addresses
+																2110 data item (item)
+																2111 data item (item) USD 0,22
+																2113 data item (item) $0.005 per Idle public IPv4 address per hour
+																2116 data item (item) 0,086 Hrs
+																2117 data item (item) USD 0,00
+																2119 data item (item) $0.005 per In-use public IPv4 address per hour
+																2122 data item (item) 43,059 Hrs
+																2123 data item (item) USD 0,22
+													1372 text (título) Total de impostos
+													1373 text (título) USD 0,00
+												1251 text O uso e as cobranças recorrentes para esse período do extrato serão cobrados em sua próxima data de faturamento. As cobranças estimadas exibidas nessa página ou em qualquer notificação que lhe enviarmos poderão diferir das suas cobranças reais para esse período do extrato. Isso ocorre porque cobranças estimadas apresentadas nesta página não incluem cobranças de uso acumuladas durante o período do extrato após a data em que você visualiza esta página. Da mesma forma, informações sobre as cobranças estimadas enviadas a você em uma notificação não incluem cobranças de uso acumuladas durante esse período do extrato após a data em que lhe enviamos a notificação. Taxas únicas e cobranças de assinatura são avaliadas separadamente das cobranças recorrentes e do uso na data em que ocorrem. As cobranças desta página excluem impostos, a menos que estejam listados como um item de linha separado. Para acessar suas informações fiscais, entre em contato com o proprietário do gerenciamento da AWS Organization.

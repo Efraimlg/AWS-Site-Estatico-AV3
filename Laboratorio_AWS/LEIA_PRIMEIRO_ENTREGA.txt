@@ -1,0 +1,66 @@
+AV3 — ENTREGA PRÁTICA E ENCERRAMENTO
+Autor: Efraim | Região: us-east-1 | Registros: 26 e 27/11/2026 (UTC-3)
+Consolidação local em 27/11/2026, sem operações AWS nesta etapa.
+
+ABRIR PRIMEIRO
+Relatorio_AV3.pdf: execução prática, evidências essenciais e encerramento.
+Respostas_AV3.pdf: 31 questões de fixação e 2 reflexões, na ordem do roteiro.
+Relatorio_AV3.html e Respostas_AV3.html: versões navegáveis.
+MANIFESTO_ENTREGA.json: estado, limitações, lista de arquivos e hashes SHA256.
+
+RESULTADOS COMPROVADOS
+Site versão 2 aberto no Brave pelo DNS real do ALB (47–50).
+Quatro experimentos executados: balanceamento, atualização por etapas,
+restrição/restauração da política do endpoint e falha/recuperação do Apache.
+Após autorização específica do usuário, stack excluída: DELETE_COMPLETE
+em 26/11/2026 às 22:33:47 BRT; VPC às 22:33:46, sem DELETE_FAILED.
+Dois buckets esvaziados sem falhas e removidos; ambas EC2 Encerrado.
+Listas finais sem volumes EBS, ALBs, Target Groups, EIPs ou endpoints.
+NAT do laboratório em Deleted; VPC do laboratório e WebRole removidas.
+Upgrade HTTPS por site restaurado no Brave, com Shields geral ativo.
+O site está offline após a exclusão; os arquivos e evidências foram preservados.
+
+BUDGET E LIMITAÇÕES EXPLÍCITAS
+AV3-Site-VPC-US2 criado em 27/11/2026, por volta de 00:37 BRT, APÓS a limpeza.
+Orçamento mensal recorrente US$2, todos os produtos, Primary View.
+Três alertas: custo real >85% (US$1,70), real >100% e previsto >100% (US$2).
+Sem ações automáticas. O endereço pessoal não está publicado nesta entrega.
+O destinatário foi verificado no Console AWS; a configuração de alertas está habilitada.
+Não foi provocado estouro de orçamento nem comprovado o recebimento de um alerta de custo.
+A vigência AWS 2026-11-01 é o início do período, não a data real de criação.
+A fatura atualizada em 27/11/2026 às 00:43:15 BRT tem status Pendente
+e Total geral ESTIMADO USD0,00, agora com dados parciais e créditos.
+Grupos observados antes de créditos: EC2 US$0,95, ELB US$0,34 e IPv4 US$0,22,
+cerca de US$1,51, compensados por créditos AWS Free Tier correspondentes.
+NAT/ALB registravam 15 horas e EC2 24 horas-instância, frente a 18h57m56s
+de duração da stack. Não se trata de custo bruto final ou fatura liquidada.
+Os 11 serviços listados na fatura são histórico do período, sem presumir
+recursos atualmente em execução. Os antigos snapshots 52/72 sem dados
+e 75 com destinatário Pending foram superados por 76–80.
+Plano Free mantido, sem upgrade; o console informa cobertura por créditos.
+Base estimada para 18h57m56s: cerca de US$1,99 antes de créditos,
+mais tráfego/LCU/outros. Não garante custo bruto total abaixo de US$2.
+O usuário optou por não realizar novo teste no telefone.
+Não se afirma conclusão integral da atividade nem conta inteiramente vazia.
+Permaneceram: bucket cf-templates, VPC default 172.31.0.0/16 e usuário/policies
+de operador/boundary preparados fora da stack. Não houve autorização
+para excluí-los; outras roles do sistema foram preservadas. O Budget
+criado após a limpeza foi mantido intencionalmente.
+
+CONTEÚDO
+evidencias/: 80 PNGs originais, numerados de 01 a 80, e logs reais HTTP/CFN.
+site/: versão 1 original de index.html, sobre.html e style.css.
+experimentos/v2/index.html: versão 2 usada no experimento 2.
+experimentos/teste.html e teste-endpoint.txt: artefatos locais preparados.
+O teste.html usado na AWS foi criado por cópia interna do HTML v2 no S3;
+o teste.html local não foi enviado. O usuário enviou somente v2/index.html.
+infra/: template, snapshot histórico de criação e registro de encerramento.
+politicas/: policies locais de preparação; sua presença não comprova exclusão IAM.
+registro/: dados consolidados, experimento 2, estimativa de custos e QA.
+
+INTEGRIDADE
+Nenhuma evidência original foi editada. O ZIP foi validado por CRC e cada
+arquivo comparado com o SHA256 do manifesto. O manifesto exclui a si mesmo.
+Sem rascunhos, ZIP anterior, pasta work, dependências/runtime, credenciais
+ou URLs temporários de autenticação/tokens de login.
+Os identificadores dos recursos foram preservados como evidências históricas.

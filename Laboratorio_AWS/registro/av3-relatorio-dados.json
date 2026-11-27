@@ -1,0 +1,816 @@
+{
+  "autor": "Efraim",
+  "data_referencia": "26 e 27/11/2026",
+  "regiao": "us-east-1",
+  "fuso": "America/Sao_Paulo (UTC-3)",
+  "stack": {
+    "nome": "site-vpc-lab-efraim",
+    "id": "arn:aws:cloudformation:us-east-1:485974700825:stack/site-vpc-lab-efraim/9f77f8f0-e963-11f1-a2ee-0affc388c435",
+    "inicio": "26/11/2026 03:35:51 UTC-3",
+    "estado": "DELETE_COMPLETE",
+    "ec2": "web-a i-0fb0dee45cbd2cf77 e web-b i-0f9deb0e4d5ae9821 encerradas (62). Apache, site e experimentos foram validados antes da remoção.",
+    "inicio_exclusao": "26/11/2026 22:31:48 BRT",
+    "encerramento": "26/11/2026 22:33:47 BRT"
+  },
+  "bucket": {
+    "nome": "site-vpc-lab-efraim-sitebucket-dvscogfuc4mw",
+    "estado": "Os dois buckets de site foram esvaziados e excluídos após autorização; somente o bucket cf-templates aparece na lista final observada.",
+    "upload": "Três arquivos iniciais copiados do bucket retido ao atual. No experimento 2, o usuário enviou somente v2/index.html, copiado pelo Console para index.html na raiz; ambas EC2 foram sincronizadas em fases. No experimento 3, teste.html foi criado por cópia/renomeação interna ao S3 a partir do HTML v2, sem upload do arquivo teste.html local; após o teste e restauração do endpoint, o objeto foi baixado nas duas EC2.",
+    "nota": "Arquivos locais e evidências foram preservados antes da remoção. Os dois buckets de site foram esvaziados e excluídos manualmente; cf-templates permaneceu separado do site."
+  },
+  "resumo_atual": "O site pelo DNS do ALB e os quatro experimentos foram comprovados antes do encerramento. Após confirmação específica do usuário, a exclusão começou em 26/11/2026 às 22:31:48 BRT. A stack alcançou DELETE_COMPLETE às 22:33:47 e a VPC às 22:33:46, sem DELETE_FAILED. Os dois buckets do site foram esvaziados e removidos; EC2 encerradas e verificações diretas de EBS, ALB, Target Groups, EIPs, endpoint, NAT, VPC e WebRole concluídas. Upgrade HTTPS por site restaurado no Brave. O site está offline após a exclusão. cf-templates, VPC default e usuário/policies de preparação fora da stack foram preservados. O Budget criado posteriormente foi mantido intencionalmente. Em 27/11, por volta de 00:37 BRT, foi criado o Budget mensal AV3-Site-VPC-US2, US$2, com três alertas; por volta de 00:42 o Console confirmou 1 de 1 destinatário verificado. O Budget foi criado após a limpeza. Nenhum disparo de alerta de custo ou seu recebimento foi provocado ou comprovado. A fatura de 27/11 às 00:43:15 BRT passou a mostrar dados: cerca de US$1,51 antes de créditos nos grupos observados e créditos correspondentes, com total geral ESTIMADO USD0,00 e status Pendente. Os dados ainda são parciais: há 15 horas de NAT/ALB contabilizadas frente a 18h57m56s de duração da stack. Isso não é custo bruto final nem fatura liquidada. A estimativa base de US$1,99 antes de créditos e adicionais permanece separada do valor observado. O usuário optou por não retestar no telefone.",
+  "historico": [
+    "26/11/2026, 03:09:01 UTC-3: primeira tentativa de site-vpc-lab-efraim. Rollback completo às 03:12:40 por falta de ec2:GetSecurityGroupsForVpc. Nenhuma EC2 foi criada nessa tentativa; o bucket wa6czrtnndxi foi retido.",
+    "03:26 UTC-3: política VpcLabOperator v2 corrigida. A stack falhada foi excluída após autorização, preservando o bucket retido.",
+    "03:35:51 UTC-3: início da segunda stack, identificador 9f77f8f0-e963-11f1-a2ee-0affc388c435. Ela alcançou CREATE_COMPLETE. O bucket atual dvscogfuc4mw recebeu os três arquivos iniciais por cópia no S3.",
+    "Validação inicial: SSM em A/B registrou cloud-init done, httpd active, arquivos e HTTP 200 local. A CLI pública observou dois hosts e conteúdo HTTP 200; o S3 anônimo negou index.html com 403/AccessDenied.",
+    "Endpoint S3 Gateway disponível e rotas ativas: pl-63a5400a para vpce-0b03dd57a1f8b7eb2 e 0.0.0.0/0 para nat-03d4cef3ccf58f316, na tabela privada rtb-00070363ccf0e46d6.",
+    "Experimento 4: A parada às 07:45:48, A Unhealthy/B Healthy às 07:46:56, seis respostas de B às 07:47:24, A restaurada com HTTP 200 às 07:47:38 e ambos Healthy às 07:48:43 UTC-3. Log público com 16 amostras: 2 HTTP 502 e 14 HTTP 200 de B.",
+    "Experimento 1 às 07:49:57 UTC-3: seis consultas ao ALB pelo SSM de A retornaram B, A, A, B, A, A, atingindo ambos os servidores sem alternância estrita.",
+    "Experimento 2: às 08:33:55, S3 em v2 e seis GETs ao ALB ainda em v1; às 08:34:23, somente A sincronizada e oito GETs misturando versões; às 08:35:12, B sincronizada e oito GETs todos em v2. O upload real foi somente v2/index.html, depois copiado para a raiz.",
+    "Experimento 3: teste.html novo criado por cópia interna no S3, ainda ausente localmente. Endpoint somente ListBucket causou AccessDenied explícito por endpoint policy para GetObject, sync_exit=1 e arquivo ausente.",
+    "Full access original restaurado no endpoint. Em 26/11/2026, às 12:52:50 UTC-3 em A e 12:53:16 UTC-3 em B, sync_exit=0, teste presente e Apache HTTP 200. A captura 45 confirmou os dois targets Healthy.",
+    "A captura 38 contém incidente de colagem '[200~date' e curl em localhost/~ retornando 404; isso não é falha da raiz /. O erro real de GetObject está explícito, e 40/41 comprovam a raiz HTTP 200 após a restauração.",
+    "Capturas 30/42 comprovam bucket com bloqueio público habilitado e duas EC2 em AZs diferentes, Running/3 de 3, sem IPv4/DNS públicos. ACLs disabled foram conferidas na execução.",
+    "No diagnóstico anterior, a captura 43 comprovou o Brave convertendo HTTP:80 em HTTPS e terminando em timeout. O usuário autorizou exceção somente desse hostname; a captura 46 documenta 'Não atualize as conexões HTTP', com Shields geral ligado.",
+    "Depois da exceção autorizada e nova URL HTTP explícita, a captura 47 mostra home v2, autor e DNS real; 48 mostra arquitetura/rodapé; 49 mostra Sobre pelo ALB; 50 mostra os quatro experimentos. O carregamento gráfico no Brave está comprovado.",
+    "Durante o uso, a exceção HTTP por site permaneceu temporariamente ativa. Ela foi restaurada ao encerrar, conforme captura 71. O usuário disse que não testaria novamente no telefone; nenhum novo resultado móvel foi presumido.",
+    "Situação anterior da captura 44: IAM AccessDenied no Billing/Budgets e sessão normal expirada. Essa limitação de acesso foi posteriormente superada pelo novo login root concluído pelo usuário; os dados de uso ainda estão em preparação (51/52).",
+    "Estimativa histórica às 12:57 UTC-3: cerca de US$0,98 de base bruta, antes de créditos e adicionais. A estimativa foi atualizada para cerca de US$1,64 às 19:10 BRT, sem confundir com faturamento real.",
+    "Snapshot histórico revisável antes do encerramento: site gráfico e quatro experimentos comprovados; custos, Budget, limpeza e restauração da exceção ainda pendentes naquele momento. A limpeza e a restauração foram posteriormente comprovadas em 56–71.",
+    "Novo login root autorizado foi concluído pelo usuário, sem credenciais inseridas pelo agente. Billing foi aberto em janela dedicada à AWS, sem abas particulares nas capturas.",
+    "Nova captura 51 correta: plano gratuito; console informa que créditos cobrem os custos, com acesso encerrando ao fim do período ou esgotamento dos créditos. Nenhum upgrade para plano pago foi realizado. Dados de custos/uso em preparação, aviso de até 24 horas, Budget status 'No budget created'.",
+    "Captura 52: fatura de novembro de 2026, atualização em 26/11/2026 às 19:10:05 BRT, Total geral estimado USD 0,00 e 'Nenhum dado'. Trata-se de valor provisório exibido sem detalhamento, não custo final nem prova de consumo bruto zero.",
+    "Formulário de Budget mensal vpc-lab-efraim-usd2, valor US$2, preparado sem salvar. Alertas previstos: 85% e 100% do gasto real e 100% previsto; créditos/reembolsos excluídos da medição. E-mail de notificação solicitado ao usuário e ainda pendente neste snapshot.",
+    "Estimativa base bruta às 19:10 BRT: cerca de US$1,64 desde o início da segunda stack às 03:35:51, antes de créditos e mais tráfego/LCU/adicionais. Não é valor observado de consumo bruto ou faturamento final.",
+    "Precisão dos horários: captura 51 de Billing root registrada às 13:16 BRT; captura 52 de fatura às 19:10:05 BRT de 26/11/2026, após aproximadamente seis horas de inatividade. Não tratar ambas como capturadas às 19h.",
+    "Inventário antes da limpeza: captura 53 mostra, na raiz do bucket atual, index.html v2, sobre.html, style.css, teste.html e prefixo v2/. A captura 54 mostra os três arquivos originais no bucket retido.",
+    "Captura 55: uma stack site-vpc-lab-efraim em CREATE_COMPLETE, com 33 recursos registrados. Recursos ainda não excluídos no snapshot por volta de 19:13 BRT.",
+    "No snapshot anterior, o diálogo de exclusão estava aberto sem preencher ou enviar; a confirmação específica ainda estava pendente. Posteriormente o usuário respondeu OK à pergunta sobre a stack e os dois buckets, autorizando a exclusão executada em 56–62.",
+    "Usuário confirmou especificamente a exclusão da stack site-vpc-lab-efraim e dos dois buckets. A operação começou às 22:31:48 BRT de 26/11/2026 (56).",
+    "CloudFormation DELETE_COMPLETE às 22:33:47 BRT e VPC DELETE_COMPLETE às 22:33:46. Captura 61 mostra zero stacks ativas. Log: 65 eventos de recursos e 2 da stack, sem DELETE_FAILED; bucket com Retain removido manualmente.",
+    "Bucket atual esvaziado com 5 objetos e zero falhas (57), depois excluído (58). Bucket retido esvaziado com 3 objetos e zero falhas (59); a lista final mostra ambos removidos e somente cf-templates restante (60).",
+    "Ambas EC2 aparecem Encerrado (62). Listas sem volumes EBS (63), ALBs (64), Target Groups (65), EIPs (66) e endpoints (67). NAT nat-03d4cef3ccf58f316 aparece Deleted, como registro histórico (68).",
+    "VPC 10.40.0.0/16 do laboratório ausente; VPC default vpc-0ab997ca6f1f69c18, 172.31.0.0/16, preservada (69). Busca da role site-vpc-lab-efraim-WebRole retorna zero correspondências; outras quatro roles do sistema não foram removidas (70).",
+    "Exceção de HTTP por site restaurada para Fazer upgrade das conexões para HTTPS, com Shields geral ativo (71). O hostname do ALB excluído exibe falha DNS; isso não invalida a comprovação anterior do site em 47–50. Não há confirmação de fechamento de janela.",
+    "Fatura após o encerramento, atualizada em 26/11/2026 às 22:42:10 BRT: Total geral ESTIMADO USD 0,00 e Nenhum dado (72), ainda sem custo final ou detalhamento bruto. Plano Free mantido, sem upgrade.",
+    "Duração 03:35:51 → 22:33:47 BRT: 18h57m56s. A base aproximada é US$1,99286, antes de créditos e mais adicionais. Não é valor faturado nem garantia de total bruto abaixo de US$2.",
+    "Permaneceram o bucket cf-templates e o usuário/policies de operador e boundary preparados fora da CloudFormation. Não houve autorização para excluí-los; não se afirma que toda a conta esteja vazia. Budget de US$2 não salvo por falta do e-mail.",
+    "Em 26/11, antes do encerramento, havia apenas um formulário de Budget não salvo por falta do e-mail. Isso é um estado histórico superado pela criação observada no dia seguinte, não prova de alerta ativo durante a execução.",
+    "Em 27/11/2026, por volta de 00:37 BRT, após a limpeza, o usuário forneceu o destino e foi criado AV3-Site-VPC-US2. A captura 73, às 00:37:30 BRT, mostra sucesso e um orçamento de US$2 na Primary View.",
+    "Budget de custo mensal recorrente, todos os produtos: ACTUAL GREATER_THAN 85% (US$1,70), ACTUAL GREATER_THAN 100% (US$2) e FORECASTED GREATER_THAN 100% (US$2), sem ações automáticas (74).",
+    "A data de início 2026-11-01 exibida pelo Console é a vigência do período mensal, não a data real de criação. A criação efetiva ocorreu em 27/11/2026, após excluir os recursos do site (75).",
+    "Destino persistido, mas status Pending e 0 de 1 verificado. O Console informa que novos destinatários desde 30/09/2026 precisam verificar o endereço antes de receber alertas. Reenvio único da verificação falhou genericamente; a causa não foi determinada. Captura do erro com endereço pessoal preservada somente em work, fora da entrega.",
+    "Aguardada confirmação do usuário sobre a mensagem de verificação. Orçamento criado e alertas configurados não comprovam recebimento ativo; não se afirma conclusão integral do requisito de alerta do Módulo 0. O USD0,00 exibido no Budget não substitui faturamento final.",
+    "Após o usuário informar recebimento e confirmação da mensagem de verificação, atualização do Console por volta de 00:42 BRT de 27/11 mostrou 1/1 email verified (76). Pending em 75 é histórico superado; mensagem de verificação não equivale a alerta de custo disparado.",
+    "Nova fatura às 00:43:15 BRT de 27/11: status Pendente, total geral ESTIMADO USD0,00 e dados de 11 serviços listados na fatura (77). As consultas anteriores 52/72 sem dados permanecem apenas como histórico.",
+    "Grupos observados antes de créditos: EC2 US$0,95, ELB US$0,34 e IPv4 US$0,22, cerca de US$1,51, com créditos correspondentes e líquido USD0,00 (78–80). NAT/ALB ainda contabilizam 15 horas; a execução total da stack durou 18h57m56s. Valores parciais, sem extrapolação para custo final.",
+    "Painéis do Budget mostraram valores divergentes entre topo e histórico, e não foram usados como total validado. O relatório utiliza a fatura estimada com detalhamento e créditos, mantendo a base histórica de US$1,99 separada."
+  ],
+  "evidencias_confirmadas": [
+    {
+      "arquivo": "evidencias/47-site-aberto-pelo-dns-alb-http.png",
+      "titulo": "Site versão 2 aberto pelo DNS real do ALB",
+      "legenda": "Captura gráfica real e legível: DNS do ALB na barra, página inicial versão 2, autor Efraim e conteúdo próprio. Carregamento HTTP após a exceção autorizada por site. Comprova o print gráfico pedido pelo roteiro."
+    },
+    {
+      "arquivo": "evidencias/48-extra-site-arquitetura-e-rodape.png",
+      "titulo": "Site pelo ALB — Arquitetura e rodapé",
+      "legenda": "Captura gráfica real e legível da parte inferior da página: arquitetura ALB/EC2/S3, explicação das cópias locais e rodapé com autor, mantendo o DNS real do ALB na barra."
+    },
+    {
+      "arquivo": "evidencias/49-extra-sobre-projeto-no-alb.png",
+      "titulo": "Página Sobre aberta no ALB",
+      "legenda": "Captura gráfica real e legível de /sobre.html no DNS do ALB: autor, objetivo, arquitetura e ficha do projeto."
+    },
+    {
+      "arquivo": "evidencias/50-extra-sobre-quatro-experimentos.png",
+      "titulo": "Página Sobre — Quatro experimentos",
+      "legenda": "Captura gráfica real e legível da seção dos quatro experimentos em /sobre.html pelo ALB. Os resultados executados estão registrados separadamente no relatório e nas capturas de cada teste."
+    },
+    {
+      "arquivo": "evidencias/46-extra-http-permitido-somente-no-site.png",
+      "titulo": "Exceção HTTP autorizada somente para o site",
+      "legenda": "Exceção temporária autorizada somente no hostname do ALB: Não atualize as conexões HTTP, com Shields geral ligado. Aplicada para comprovar o site e posteriormente restaurada para upgrade HTTPS em 71."
+    },
+    {
+      "arquivo": "evidencias/10-upload-site-concluido.png",
+      "titulo": "Upload dos arquivos para o S3",
+      "legenda": "Captura conferida visualmente: três arquivos na raiz do bucket, total de 11.2 KB, upload bem-sucedido. Isso ainda não comprova site servido pelo ALB."
+    },
+    {
+      "arquivo": "evidencias/11-falha-permissao-leitura-rede.png",
+      "titulo": "Falha de autorização na tentativa de implantação",
+      "legenda": "Captura conferida visualmente: LoadBalancer em CREATE_FAILED, falta de ec2:GetSecurityGroupsForVpc e stack em ROLLBACK_COMPLETE."
+    },
+    {
+      "arquivo": "evidencias/12-politica-leitura-rede-corrigida.png",
+      "titulo": "Política atualizada para a nova tentativa",
+      "legenda": "Captura conferida visualmente: Console confirma VpcLabOperator atualizada, duas versões e horário de edição 26/11/2026 03:26 UTC-3. A correção da ação GetSecurityGroupsForVpc foi registrada pela execução."
+    },
+    {
+      "arquivo": "evidencias/13-site-copiado-bucket-nova-pilha.png",
+      "titulo": "Cópia dos arquivos para o bucket da nova tentativa",
+      "legenda": "Captura conferida visualmente: 3 objetos, 11.2 KB e nenhuma falha. O destino informado pela execução é site-vpc-lab-efraim-sitebucket-dvscogfuc4mw."
+    },
+    {
+      "arquivo": "evidencias/14-pilha-criada-saidas.png",
+      "titulo": "Stack criada e saídas",
+      "legenda": "Registro da execução principal: segunda stack CREATE_COMPLETE e Outputs. Dados reais preservados em infra/recursos-criados.json."
+    },
+    {
+      "arquivo": "evidencias/17-extra-web-b-status-arquivos-http.png",
+      "titulo": "Validação completa de web-b pelo SSM",
+      "legenda": "Captura íntegra e legível: web-b, hostname ip-10-40-12-219.ec2.internal, cloud-init done, Apache active, quatro arquivos e HTTP/1.1 200 OK local."
+    },
+    {
+      "arquivo": "evidencias/18-extra-web-a-status-arquivos-http.png",
+      "titulo": "Validação completa de web-a pelo SSM",
+      "legenda": "Captura íntegra e legível: web-a, hostname ip-10-40-11-87.ec2.internal, cloud-init done, Apache active, quatro arquivos e HTTP/1.1 200 OK local."
+    },
+    {
+      "arquivo": "evidencias/19-target-group-dois-healthy.png",
+      "titulo": "Dois destinos Healthy",
+      "legenda": "Captura íntegra e legível: web-a e web-b Healthy, resumo de 2 destinos íntegros e 0 não íntegros."
+    },
+    {
+      "arquivo": "evidencias/20-endpoint-s3-disponivel.png",
+      "titulo": "Endpoint Gateway do S3 disponível",
+      "legenda": "Captura íntegra e legível: vpce-0b03dd57a1f8b7eb2 disponível, tipo Gateway e serviço com.amazonaws.us-east-1.s3 na VPC do laboratório."
+    },
+    {
+      "arquivo": "evidencias/21-rtb-private-rota-s3-e-nat.png",
+      "titulo": "Rotas ativas para S3 e NAT",
+      "legenda": "Captura íntegra e legível: pl-63a5400a → vpce-0b03dd57a1f8b7eb2, 0.0.0.0/0 → nat-03d4cef3ccf58f316 e rota local 10.40.0.0/16, todas ativas."
+    },
+    {
+      "arquivo": "evidencias/22-experimento4-apache-web-a-parado.png",
+      "titulo": "Experimento 4 — Apache de web-a parado",
+      "legenda": "Às 07:45:48 UTC-3, httpd foi parado; estado inactive e curl local com código 000, indicando ausência de resposta HTTP. Captura inteira e legível."
+    },
+    {
+      "arquivo": "evidencias/23-extra-health-check-intervalo-limites.png",
+      "titulo": "Configuração do health check",
+      "legenda": "Health check HTTP /, intervalo 30 segundos, timeout 5 segundos, 2 falhas consecutivas para não íntegro e 2 sucessos para íntegro. Captura inteira e legível."
+    },
+    {
+      "arquivo": "evidencias/24-experimento4-web-a-unhealthy-web-b-healthy.png",
+      "titulo": "Experimento 4 — Falha detectada",
+      "legenda": "Às 07:46:56 UTC-3, web-a aparece Unhealthy com Health checks failed; web-b continua Healthy. Captura inteira e legível."
+    },
+    {
+      "arquivo": "evidencias/25-experimento4-requisicoes-somente-web-b.png",
+      "titulo": "Experimento 4 — Atendimento mantido por web-b",
+      "legenda": "Às 07:47:24 UTC-3, seis consultas ao ALB pelo SSM de web-a retornaram ip-10-40-12-219.ec2.internal. Captura inteira e legível."
+    },
+    {
+      "arquivo": "evidencias/26-experimento4-apache-web-a-restaurado.png",
+      "titulo": "Experimento 4 — Apache restaurado",
+      "legenda": "Às 07:47:38 UTC-3, httpd de web-a voltou a active e localhost respondeu HTTP/1.1 200 OK. Captura inteira e legível."
+    },
+    {
+      "arquivo": "evidencias/27-experimento4-dois-healthy-restaurados.png",
+      "titulo": "Experimento 4 — Dois targets recuperados",
+      "legenda": "Às 07:48:43 UTC-3, web-a e web-b voltaram a Healthy, com 2 destinos íntegros e 0 não íntegros. Captura inteira e legível."
+    },
+    {
+      "arquivo": "evidencias/28-experimento1-balanceamento-seis-requisicoes.png",
+      "titulo": "Experimento 1 — Seis consultas ao ALB",
+      "legenda": "Às 07:49:57 UTC-3, o laço de seis consultas executado no SSM de web-a retornou B, A, A, B, A, A. A distribuição alcançou os dois servidores sem alternância estrita. Captura inteira e legível."
+    },
+    {
+      "arquivo": "evidencias/29-diagnostico-brave-timeout-http.png",
+      "titulo": "Diagnóstico anterior do Brave — situação superada",
+      "legenda": "Captura real de ERR_CONNECTION_TIMED_OUT. NÃO mostra o site aberto e NÃO substitui o print gráfico exigido pelo roteiro. Situação anterior superada no Brave após exceção autorizada por site (46); o carregamento gráfico real está comprovado em47-50."
+    },
+    {
+      "arquivo": "evidencias/30-extra-s3-acesso-publico-bloqueado.png",
+      "titulo": "Módulo 1 — Acesso público bloqueado",
+      "legenda": "Captura íntegra e legível: Block all public access habilitado no bucket atual. O controle de ACLs disabled foi conferido pela execução principal, sem presumir que ele apareça nesta área da captura."
+    },
+    {
+      "arquivo": "evidencias/31-experimento2-upload-v2.png",
+      "titulo": "Experimento 2 — Upload somente de v2/index.html",
+      "legenda": "Captura íntegra e legível: um arquivo index.html sob prefixo v2/, 3.1 KB, 100% de sucesso e 0 falhas. O teste.html local não foi enviado."
+    },
+    {
+      "arquivo": "evidencias/32-experimento2-s3-v2-ec2-ainda-v1.png",
+      "titulo": "Experimento 2 — S3 atualizado, EC2 ainda na versão 1",
+      "legenda": "08:33:55 UTC-3: leitura do S3 mostra title/h1 versão 2, cópia local de web-a ainda versão 1; seis GETs ao ALB retornam a versão 1. Captura íntegra e legível."
+    },
+    {
+      "arquivo": "evidencias/33-experimento2-web-a-v2-web-b-v1.png",
+      "titulo": "Experimento 2 — Somente web-a sincronizada",
+      "legenda": "08:34:23 UTC-3: sync de web-a baixou index.html atualizado; oito GETs ao ALB mostram mistura real de versões 1 e 2. Captura íntegra e legível."
+    },
+    {
+      "arquivo": "evidencias/34-experimento2-ambas-ec2-v2.png",
+      "titulo": "Experimento 2 — As duas EC2 na versão 2",
+      "legenda": "08:35:12 UTC-3: após sync de web-b, oito GETs ao ALB retornam somente h1 versão 2. Captura íntegra e legível."
+    },
+    {
+      "arquivo": "evidencias/35-experimento3-teste-criado-s3.png",
+      "titulo": "Experimento 3 — Objeto novo preparado no S3",
+      "legenda": "Captura íntegra e legível: Console confirma cópia bem-sucedida de 1 objeto, 3.1 KB, origem v2/, sem falhas. A execução registrou renomeação da cópia para v2/teste.html e cópia para teste.html na raiz, preservando index.html v2. Isso comprova preparação; ainda não comprova a restrição do endpoint nem o erro/sucesso do download."
+    },
+    {
+      "arquivo": "evidencias/36-experimento3-teste-ausente-na-ec2.png",
+      "titulo": "Experimento 3 — Objeto novo ainda ausente na EC2",
+      "legenda": "Captura inteira e legível: teste.html AUSENTE antes da sincronização em web-a; aws s3 ls lista o objeto no S3, 3125 bytes."
+    },
+    {
+      "arquivo": "evidencias/37-experimento3-politica-apenas-listbucket.png",
+      "titulo": "Experimento 3 — Política somente ListBucket",
+      "legenda": "Editor mostra Custom com somente s3:ListBucket, Principal * e Resource *. O salvamento/efeito da restrição é corroborado pelo AccessDenied específico da captura 38."
+    },
+    {
+      "arquivo": "evidencias/38-experimento3-getobject-negado.png",
+      "titulo": "Experimento 3 — GetObject negado pelo endpoint",
+      "legenda": "Sync real falhou ao baixar teste.html e v2/teste.html: AccessDenied, 'no VPC endpoint policy allows the s3:GetObject action', sync_exit=1 e arquivo AUSENTE. Há incidentes de colagem: '[200~date' não encontrado e curl em localhost/~ retornando 404. Esse 404 não é de /; a raiz retorna 200 nas capturas 40/41."
+    },
+    {
+      "arquivo": "evidencias/39-experimento3-politica-restaurada.png",
+      "titulo": "Experimento 3 — Política original restaurada",
+      "legenda": "Console confirma Redefinição bem-sucedida da política do endpoint. A execução principal restaurou Full access original; os downloads bem-sucedidos seguintes comprovam a recuperação funcional."
+    },
+    {
+      "arquivo": "evidencias/40-experimento3-sync-restaurado-web-a.png",
+      "titulo": "Experimento 3 — Sync restaurado em web-a",
+      "legenda": "26/11/2026 12:52:50 UTC-3 (15:52:50 UTC): sync_exit=0, teste.html presente com 3125 bytes, Apache local HTTP200 e servidor A. Captura inteira e legível."
+    },
+    {
+      "arquivo": "evidencias/41-experimento3-sync-restaurado-web-b.png",
+      "titulo": "Experimento 3 — Sync restaurado em web-b",
+      "legenda": "26/11/2026 12:53:16 UTC-3 (15:53:16 UTC): sync_exit=0, teste.html presente com 3125 bytes, Apache local HTTP200 e servidor B. Captura inteira e legível."
+    },
+    {
+      "arquivo": "evidencias/42-extra-ec2-duas-privadas-sem-ip-publico.png",
+      "titulo": "Duas EC2 sem endereço público",
+      "legenda": "Captura inteira e legível: web-a e web-b Running, t3.micro, 3/3 verificações, AZs us-east-1a/us-east-1b; DNS IPv4 público, endereço IPv4 público e Elastic IP exibidos como traços. Não confundir os avisos de acesso a painéis opcionais abaixo com estado das EC2."
+    },
+    {
+      "arquivo": "evidencias/43-diagnostico-brave-trocou-http-por-https.png",
+      "titulo": "Diagnóstico anterior do Brave — situação superada",
+      "legenda": "Após digitar http://host:80/ na execução registrada, a barra selecionada mostra https://host/ com timeout. Upgrade automático comprovado no Brave; a captura não mostra site renderizado. No telefone, essa causa ainda não foi comprovada. Situação anterior superada no Brave após exceção autorizada por site (46); o carregamento gráfico real está comprovado em47-50."
+    },
+    {
+      "arquivo": "evidencias/44-extra-billing-acesso-negado-iam.png",
+      "titulo": "Histórico — Billing negado ao usuário IAM",
+      "legenda": "Situação anterior: IAM sem acesso a Month-to-date/Budgets. Posteriormente o usuário concluiu login root autorizado e abriu Billing (51/52); o bloqueio atual é preparação dos dados, não falta de login."
+    },
+    {
+      "arquivo": "evidencias/45-extra-dois-healthy-apos-experimento3.png",
+      "titulo": "Dois targets Healthy após experimento 3",
+      "legenda": "Captura íntegra e legível: web-a e web-b Healthy após restauração do endpoint e sincronização, com 2 destinos íntegros e 0 não íntegros."
+    },
+    {
+      "arquivo": "evidencias/51-billing-root-plano-gratuito-dados-preparando.png",
+      "titulo": "Billing acessível — Plano gratuito e dados em preparação",
+      "legenda": "Captura íntegra e legível em janela AWS dedicada: plano gratuito, créditos cobrindo custos conforme aviso da conta, sem upgrade; dados de custo/uso em preparação por até 24 horas e nenhum Budget criado. Acesso root autorizado e concluído pelo usuário."
+    },
+    {
+      "arquivo": "evidencias/52-fatura-novembro-total-estimado-zero-sem-dados.png",
+      "titulo": "Fatura de novembro — Total estimado provisório e nenhum dado",
+      "legenda": "Atualização 26/11/2026 às 19:10:05 BRT; novembro de 2026, Total geral estimado USD 0,00 e 'Nenhum dado'. Não comprova custo final ou consumo bruto zero; dados de uso ainda sem detalhamento."
+    },
+    {
+      "arquivo": "evidencias/53-inventario-bucket-atual-antes-limpeza.png",
+      "titulo": "Bucket atual — Inventário antes de encerrar",
+      "legenda": "Raiz do bucket dvscogfuc4mw: index.html v2, sobre.html, style.css, teste.html e prefixo v2/. Captura inteira e legível; inventário de entradas da raiz, sem inferir contagem recursiva de objetos."
+    },
+    {
+      "arquivo": "evidencias/54-inventario-bucket-retido-antes-limpeza.png",
+      "titulo": "Bucket retido — Três arquivos originais",
+      "legenda": "Raiz do bucket wa6czrtnndxi com index.html, sobre.html e style.css. Captura inteira e legível, anterior à limpeza; não comprova exclusão."
+    },
+    {
+      "arquivo": "evidencias/55-pilha-33-recursos-antes-encerramento.png",
+      "titulo": "Stack válida — 33 recursos antes do encerramento",
+      "legenda": "Uma stack site-vpc-lab-efraim em CREATE_COMPLETE e 33 recursos registrados. Captura inteira e legível, anterior ao encerramento; exclusão específica ainda não autorizada/executada neste snapshot."
+    },
+    {
+      "arquivo": "evidencias/56-encerramento-pilha-delete-in-progress.png",
+      "titulo": "Encerramento — Exclusão da stack iniciada",
+      "legenda": "Após confirmação específica do usuário, a exclusão da stack correta começou em 26/11/2026 às 22:31:48 BRT. Estado DELETE_IN_PROGRESS."
+    },
+    {
+      "arquivo": "evidencias/57-bucket-atual-esvaziado.png",
+      "titulo": "Encerramento — Bucket atual esvaziado",
+      "legenda": "Bucket dvscogfuc4mw esvaziado: 5 objetos, 17,3 KB e zero falhas."
+    },
+    {
+      "arquivo": "evidencias/58-bucket-atual-excluido.png",
+      "titulo": "Encerramento — Bucket atual excluído",
+      "legenda": "Console informa exclusão bem-sucedida do bucket atual. cf-templates e bucket anterior ainda apareciam nesta etapa intermediária."
+    },
+    {
+      "arquivo": "evidencias/59-bucket-anterior-esvaziado.png",
+      "titulo": "Encerramento — Bucket retido esvaziado",
+      "legenda": "Bucket wa6czrtnndxi esvaziado: 3 objetos, 11,2 KB e zero falhas."
+    },
+    {
+      "arquivo": "evidencias/60-dois-buckets-laboratorio-removidos.png",
+      "titulo": "Encerramento — Dois buckets do site removidos",
+      "legenda": "Sucesso na exclusão do bucket retido. A lista final mostra somente cf-templates; os dois buckets do site não estão presentes."
+    },
+    {
+      "arquivo": "evidencias/61-pilha-delete-complete-eventos.png",
+      "titulo": "Encerramento — Stack DELETE_COMPLETE",
+      "legenda": "Stack DELETE_COMPLETE às 22:33:47 BRT e VPC às 22:33:46 de 26/11/2026; lista com zero stacks ativas. Log original preservado sem DELETE_FAILED."
+    },
+    {
+      "arquivo": "evidencias/62-duas-ec2-encerradas.png",
+      "titulo": "Encerramento — Duas EC2 encerradas",
+      "legenda": "web-a i-0fb0dee45cbd2cf77 e web-b i-0f9deb0e4d5ae9821 aparecem Encerrado."
+    },
+    {
+      "arquivo": "evidencias/63-ebs-sem-volumes.png",
+      "titulo": "Verificação final — Sem volumes EBS",
+      "legenda": "Lista de volumes em us-east-1, sem filtro, informa que não há volumes na região."
+    },
+    {
+      "arquivo": "evidencias/64-sem-load-balancers.png",
+      "titulo": "Verificação final — Sem load balancers",
+      "legenda": "Lista regional informa que não há load balancer em us-east-1."
+    },
+    {
+      "arquivo": "evidencias/65-sem-grupos-de-destino.png",
+      "titulo": "Verificação final — Sem Target Groups",
+      "legenda": "Lista regional informa que não há grupo de destino em us-east-1."
+    },
+    {
+      "arquivo": "evidencias/66-sem-ips-elasticos.png",
+      "titulo": "Verificação final — EIP liberado",
+      "legenda": "Lista regional sem endereço IP elástico alocado."
+    },
+    {
+      "arquivo": "evidencias/67-sem-endpoints.png",
+      "titulo": "Verificação final — Sem endpoints",
+      "legenda": "Lista de endpoints informa que nenhum foi encontrado."
+    },
+    {
+      "arquivo": "evidencias/68-nat-gateway-excluido.png",
+      "titulo": "Verificação final — NAT excluído",
+      "legenda": "NAT nat-03d4cef3ccf58f316 em estado Deleted. A linha é um registro histórico, sem gateway ativo; o EIP foi liberado em 66."
+    },
+    {
+      "arquivo": "evidencias/69-vpc-laboratorio-removida-default-preservada.png",
+      "titulo": "Verificação final — VPC do laboratório removida",
+      "legenda": "Apenas VPC default vpc-0ab997ca6f1f69c18, 172.31.0.0/16, preservada. A VPC 10.40.0.0/16 do laboratório não está presente."
+    },
+    {
+      "arquivo": "evidencias/70-role-ec2-laboratorio-removida.png",
+      "titulo": "Verificação final — WebRole removida",
+      "legenda": "Filtro site-vpc-lab-efraim-WebRole retorna zero correspondências. Outras quatro roles do sistema não foram removidas; a captura não afirma ausência de todo IAM."
+    },
+    {
+      "arquivo": "evidencias/71-brave-upgrade-https-restaurado.png",
+      "titulo": "Brave — Upgrade HTTPS restaurado",
+      "legenda": "Opção Fazer upgrade das conexões para HTTPS restaurada para o hostname do ALB, com Proteções ativadas para este site. O ALB já excluído apresenta erro DNS; não se presume fechamento da janela."
+    },
+    {
+      "arquivo": "evidencias/72-fatura-apos-encerramento-estimado-zero-sem-dados.png",
+      "titulo": "Fatura após encerramento — Estimada e sem dados",
+      "legenda": "Atualização em 26/11/2026 às 22:42:10 BRT: Total geral ESTIMADO USD 0,00 e Nenhum dado. Plano Free e créditos mantidos, sem upgrade; não é custo final nem prova de consumo bruto zero."
+    },
+    {
+      "arquivo": "evidencias/73-budget-us2-criado-com-sucesso.png",
+      "titulo": "Budget — Criação confirmada após a limpeza",
+      "legenda": "AV3-Site-VPC-US2 criado com sucesso em 27/11/2026, por volta de 00:37 BRT; captura às 00:37:30. Orçamento US$2 na Primary View. O USD0,00 usado não é custo final comprovado."
+    },
+    {
+      "arquivo": "evidencias/74-budget-tres-alertas-us2.png",
+      "titulo": "Budget — Três alertas configurados",
+      "legenda": "Custo real maior que 85% (US$1,70), real maior que 100% e previsto maior que 100% (US$2). Sem ações automáticas. A configuração não comprova verificação do destinatário ou recebimento de alertas."
+    },
+    {
+      "arquivo": "evidencias/75-budget-mensal-verificacao-pendente.png",
+      "titulo": "Budget — Verificação pendente no snapshot anterior",
+      "legenda": "Snapshot histórico: 0 de 1 verificado antes da confirmação. Estado superado pela captura 76 com 1 de 1 verificado. Vigência 2026-11-01 é o início do período, não a criação efetiva em 27/11. Endereço pessoal ficou fora do enquadramento."
+    },
+    {
+      "arquivo": "evidencias/76-budget-email-verificado.png",
+      "titulo": "Budget — Destinatário verificado",
+      "legenda": "27/11/2026, por volta de 00:42 BRT: 1/1 email verified. O usuário recebeu e confirmou a mensagem de verificação; não se comprova envio ou recebimento de alerta de custo. Captura integral, endereço pessoal fora da viewport."
+    },
+    {
+      "arquivo": "evidencias/77-fatura-novembro-atualizada-com-dados.png",
+      "titulo": "Fatura atual — Dados disponíveis e total estimado",
+      "legenda": "Atualizada em 27/11/2026 às 00:43:15 BRT: status Pendente e total geral ESTIMADO USD0,00. Agora há dados e créditos; o antigo Nenhum dado não descreve esta consulta. Não é fatura liquidada nem custo bruto final."
+    },
+    {
+      "arquivo": "evidencias/78-fatura-uso-ec2-creditos-aplicados.png",
+      "titulo": "Fatura parcial — EC2 e créditos",
+      "legenda": "EC2 região US$0,95: NAT US$0,68 com 15 horas e 0,009 GB; Linux t3.micro US$0,25 com 24 horas-instância; EBS US$0,02 com 0,222 GB-mês. Crédito AWS Free Tier de -US$0,95; líquido do grupo USD0,00. Dados parciais."
+    },
+    {
+      "arquivo": "evidencias/79-fatura-uso-alb-creditos-aplicados.png",
+      "titulo": "Fatura parcial — ALB e créditos",
+      "legenda": "ELB região US$0,34, com 15 horas e 0,004 LCU-hora; crédito AWS Free Tier de -US$0,34 e líquido USD0,00. As 15 horas ainda não representam toda a duração de 18h57m56s da stack."
+    },
+    {
+      "arquivo": "evidencias/80-fatura-uso-ipv4-creditos-aplicados.png",
+      "titulo": "Fatura parcial — IPv4 e créditos",
+      "legenda": "IPv4 região US$0,22: 43,059 horas em uso e 0,086 ociosas; crédito AWS Free Tier de -US$0,22, líquido USD0,00. Os grupos observados somam cerca de US$1,51 antes de créditos, ainda sujeitos a atualização."
+    }
+  ],
+  "evidencias_futuras": [
+    {
+      "titulo": "Site pelo DNS do ALB",
+      "orientacao": "Registro gráfico real do site no hostname do ALB e navegação das páginas, após a exceção HTTP por site autorizada.",
+      "arquivo": "evidencias/47-site-aberto-pelo-dns-alb-http.png",
+      "resultado": "Comprovado antes da exclusão: home versão 2, autor e DNS real (47); arquitetura/rodapé (48); Sobre (49/50). A exceção HTTP autorizada somente ao hostname (46) foi restaurada para upgrade HTTPS ao encerrar (71), mantendo Shields geral ativo. O site ficou offline após a exclusão do ALB. Telefone não retestado por escolha do usuário."
+    },
+    {
+      "titulo": "Dois targets healthy",
+      "orientacao": "Registrar IDs de web-a e web-b, duas sub-redes privadas e estados healthy; anexar captura real do Target Group.",
+      "arquivo": "evidencias/45-extra-dois-healthy-apos-experimento3.png",
+      "resultado": "Antes do encerramento, após o experimento 3, web-a e web-b estavam Healthy: 2 íntegros e 0 não íntegros (45). ALB e Target Group foram posteriormente excluídos; listas finais vazias em 64/65."
+    },
+    {
+      "titulo": "Rota do endpoint S3",
+      "orientacao": "Registrar tabela privada, destino pl-... e alvo vpce-...; anexar print real da rota.",
+      "arquivo": "evidencias/21-rtb-private-rota-s3-e-nat.png",
+      "resultado": "Antes da limpeza, rtb-00070363ccf0e46d6 tinha pl-63a5400a → vpce-0b03dd57a1f8b7eb2 e 0.0.0.0/0 → nat-03d4cef3ccf58f316 ativas (21). Endpoint, NAT e VPC foram posteriormente removidos; verificações finais em 67–69."
+    },
+    {
+      "titulo": "Isolamento e acesso privado",
+      "orientacao": "Confirmar ausência de IPv4 público nas duas EC2, bucket com bloqueio público e Object URL negando acesso anônimo.",
+      "arquivo": "evidencias/42-extra-ec2-duas-privadas-sem-ip-publico.png",
+      "resultado": "Durante os testes, ambas EC2 estavam Running, com 3 de 3 verificações, em AZs distintas e sem IPv4/DNS públicos (42). S3 anônimo retornou 403 e bloqueio público/ACLs foram conferidos (30/log). EC2 e buckets foram posteriormente encerrados/removidos (57–62)."
+    },
+    {
+      "titulo": "Experimento 1 - Balanceamento",
+      "orientacao": "Executar requisições a /servidor.txt e registrar respostas reais dos dois servidores. Não inventar alternância ou ordem.",
+      "arquivo": "evidencias/28-experimento1-balanceamento-seis-requisicoes.png",
+      "resultado": "Executado no SSM de web-a às 07:49:57 UTC-3: seis consultas pelo DNS do ALB retornaram B, A, A, B, A, A; A=ip-10-40-11-87.ec2.internal e B=ip-10-40-12-219.ec2.internal. Houve distribuição entre ambos, sem alternância estrita."
+    },
+    {
+      "titulo": "Experimento 2 - Atualização",
+      "orientacao": "Registrar três fases: upload no S3 sem sync, sync somente de web-a, sync de web-b. Anexar prints e explicar as cópias locais.",
+      "arquivo": "evidencias/34-experimento2-ambas-ec2-v2.png",
+      "resultado": "Executado em 26/11/2026: 08:33:55 UTC-3 S3 v2, web-a local v1 e seis GETs ALB v1; 08:34:23 sync somente web-a, oito GETs ALB misturando v1/v2; 08:35:12 sync web-b, oito GETs ALB todos v2. Cada servidor mantém uma cópia local; o upload no S3 não a sincroniza automaticamente. Capturas 31-34 registram as três fases."
+    },
+    {
+      "titulo": "Experimento 3 - Endpoint",
+      "orientacao": "Usar o teste.html novo já existente no S3. Evitar sincronizá-lo antes da restrição. Após restringir endpoint a ListBucket, executar sync e registrar falha; restaurar Full access e repetir para confirmar cópia.",
+      "arquivo": "evidencias/38-experimento3-getobject-negado.png",
+      "resultado": "Concluído: teste.html novo estava no S3 e ausente em A. Endpoint restrito a ListBucket; sync falhou com AccessDenied de GetObject, mensagem explícita de falta de autorização na VPC endpoint policy, sync_exit=1 e arquivo ausente. Full access restaurado no Console. Aos 12:52:50 UTC-3 em A e 12:53:16 em B, sync_exit=0, arquivo presente e Apache HTTP200. A autorização IAM sozinha não bastou: a restrição do endpoint causou a falha e sua restauração permitiu o download. O 404 incidental da captura 38 refere-se a /~, não à raiz /."
+    },
+    {
+      "titulo": "Experimento 4 - Falha de instância",
+      "orientacao": "Parar httpd em web-a, acompanhar por cerca de dois minutos, registrar states e respostas de web-b; iniciar httpd e confirmar recuperação.",
+      "arquivo": "evidencias/24-experimento4-web-a-unhealthy-web-b-healthy.png",
+      "resultado": "Executado: Apache de web-a parado 07:45:48; target A Unhealthy/B Healthy 07:46:56; seis respostas de B 07:47:24; Apache A restaurado active/HTTP 200 07:47:38; ambos Healthy 07:48:43 UTC-3. Log público: 2 HTTP 502 durante detecção e 14 HTTP 200 de B em 16 amostras. O ALB só retira o alvo após o health check detectar as falhas; o serviço foi restaurado ao final."
+    },
+    {
+      "titulo": "Governança e custos",
+      "orientacao": "Registrar horários reais de início e fim dos recursos, consulta Billing/custo observado e limitações de atualização. Estimativa não substitui gasto real.",
+      "arquivo": "evidencias/77-fatura-novembro-atualizada-com-dados.png",
+      "resultado": "A fatura de novembro atualizada em 27/11/2026 às 00:43:15 BRT mostrou total geral ESTIMADO USD0,00, status Pendente, plano Free e 11 serviços listados na fatura (77). Antes dos créditos, os grupos observados exibiram EC2 US$0,95 (NAT US$0,68, Linux US$0,25 e EBS US$0,02), ELB US$0,34 e IPv4 US$0,22, cerca de US$1,51 no total. Créditos AWS Free Tier de US$0,95, US$0,34 e US$0,22 compensaram esses grupos, cada qual com líquido USD0,00 (78–80). Esses valores ainda são parciais: NAT/ALB com 15 horas, EC2 com 24 horas-instância e IPv4 com 43,059 horas em uso mais 0,086 ociosas, frente a 18h57m56s de duração da stack. Não são custo bruto final nem fatura liquidada. A base aproximada de US$1,99 antes de créditos e adicionais é uma estimativa separada. Budget mensal de US$2 criado após a limpeza, com três alertas e destinatário verificado (73–76); nenhum disparo de alerta de custo foi provocado ou comprovado."
+    },
+    {
+      "titulo": "Encerramento",
+      "orientacao": "Após salvar evidências e obter autorizações aplicáveis, registrar exclusão dos recursos, liberação do EIP e exclusão dos buckets retidos. Anexar listas reais e eventos.",
+      "arquivo": "evidencias/61-pilha-delete-complete-eventos.png",
+      "resultado": "Exclusão autorizada especificamente pelo usuário e executada: stack DELETE_COMPLETE às 22:33:47 BRT, VPC às 22:33:46 e zero stacks ativas (61). Dois buckets esvaziados sem falhas e excluídos (57–60); EC2 A/B Encerrado (62). Checagens diretas confirmaram ausência de EBS, ALB, Target Groups, EIPs e endpoints (63–67), NAT Deleted (68), VPC do laboratório ausente (69) e WebRole não encontrada (70). Upgrade HTTPS por site restaurado (71). cf-templates, VPC default e usuário/policies de preparação fora da stack permaneceram. O Budget AV3-Site-VPC-US2 foi criado depois e mantido intencionalmente."
+    }
+  ],
+  "estado_resumo": "Site e quatro experimentos comprovados; infraestrutura do site excluída. Budget criado após a limpeza, com destinatário verificado. Faturamento observado ainda estimado e parcial.",
+  "validacoes": [
+    "Site versão 2 e Sobre abertos pelo DNS real do ALB no Brave (47–50), antes da exclusão.",
+    "Durante os testes: duas EC2 privadas sem IPv4/DNS públicos (42); S3 privado, bloqueio público habilitado e acesso anônimo 403; endpoint Gateway e rota S3 privada (20/21).",
+    "Quatro experimentos executados: balanceamento (28), atualização por etapas (31–34), política do endpoint (35–41) e falha/recuperação (22–27). Full access, Apache e targets foram restaurados antes da limpeza.",
+    "Exclusão especificamente autorizada: stack DELETE_COMPLETE às 22:33:47 BRT e VPC às 22:33:46; zero stacks ativas (61). Ambos buckets removidos (57–60) e EC2 encerradas (62).",
+    "Log CloudFormation com 65 eventos de recursos e 2 da stack; nenhum DELETE_FAILED. SiteBucket recebeu DELETE_SKIPPED por Retain e foi removido manualmente pelo Console S3.",
+    "Verificações diretas: sem volumes EBS, ALBs, Target Groups, EIPs ou endpoints (63–67). NAT do laboratório em Deleted (68); VPC default preservada e VPC do laboratório ausente (69); WebRole sem correspondência (70).",
+    "Upgrade HTTPS por site restaurado no Brave, com Shields geral ativo (71). Nenhum fechamento de janela é presumido. Site offline após a remoção do ALB.",
+    "Billing de 27/11 às 00:43:15 BRT com dados e créditos: total geral ESTIMADO USD0,00, status Pendente. Grupos EC2/ELB/IPv4 somam cerca de US$1,51 antes de créditos, com compensação correspondente (77–80), ainda parciais. Plano Free, sem upgrade.",
+    "Budget AV3-Site-VPC-US2 criado após a limpeza (73), com três alertas configurados (74). Destinatário verificado: 1 de 1 (76), superando Pending de 75. Mensagem de verificação recebida/confirmada pelo usuário; nenhum alerta de custo foi provocado ou comprovado.",
+    "Duração da segunda stack: 18h57m56s. Base estimada de US$1,99 antes de créditos e adicionais, sem garantia de total bruto inferior a US$2."
+  ],
+  "logs_verificados": [
+    {
+      "arquivo": "evidencias/testes-http-iniciais.txt",
+      "titulo": "Testes HTTP iniciais",
+      "resumo": "ALB/conteúdo HTTP 200, dois hosts observados e S3 anônimo HTTP 403/AccessDenied."
+    },
+    {
+      "arquivo": "evidencias/experimento4-failover-http.txt",
+      "titulo": "Experimento 4 — amostragem HTTP pública",
+      "resumo": "16 amostras em 150,329s: 2 HTTP 502 e 14 HTTP 200 de web-b durante a falha e recuperação."
+    },
+    {
+      "arquivo": "evidencias/diagnostico-acesso-publico.txt",
+      "titulo": "Diagnóstico público — dois IPv4 do ALB",
+      "resumo": "Diagnóstico histórico às 08:42:52 UTC-3: / e /servidor.txt HTTP 200 nos dois IPv4 do ALB via curl --resolve. A causa do timeout no Brave foi depois comprovada como upgrade HTTPS (43); o site gráfico foi aberto em 47–50. Nenhum resultado novo do telefone."
+    },
+    {
+      "arquivo": "evidencias/encerramento-eventos-cloudformation.txt",
+      "titulo": "Eventos de encerramento CloudFormation",
+      "resumo": "65 eventos de recursos e 2 da stack; DELETE_COMPLETE às 22:33:47 BRT e nenhum DELETE_FAILED. Bucket com Retain excluído manualmente no S3."
+    },
+    {
+      "arquivo": "evidencias/fatura-detalhada-2026-11-27.txt",
+      "titulo": "Fatura detalhada — observação da interface",
+      "resumo": "27/11/2026 00:43:15 BRT: dados parciais dos grupos EC2/ELB/IPv4, créditos AWS Free Tier correspondentes, total estimado USD0,00 e status Pendente. Log filtrado sem endereço pessoal ou autenticação."
+    }
+  ],
+  "pendencias_exatas": [
+    "Os valores de faturamento ainda são estimados e pendentes. A consulta de 27/11 às 00:43:15 mostrou cerca de US$1,51 antes de créditos nos grupos observados, compensados por créditos, e total estimado USD0,00. As horas registradas ainda não cobrem toda a execução; não se afirma custo bruto final nem fatura liquidada.",
+    "O Budget e seus três alertas foram configurados após a limpeza, com destinatário verificado. Não foi provocado um estouro de limite nem comprovado o recebimento de um alerta de custo; não se presume proteção retroativa durante a execução.",
+    "Usuário optou por não realizar novo teste no telefone. O acesso gráfico no Brave foi comprovado antes da exclusão; o site está offline após a limpeza."
+  ],
+  "diagnostico_atual": {
+    "brave": "Site gráfico comprovado antes da exclusão (47–50). Upgrade HTTPS por site restaurado, Shields geral ativo (71); nenhum fechamento de janela presumido.",
+    "telefone": "Novo teste não realizado por escolha do usuário; nenhum resultado móvel presumido.",
+    "billing": "Consulta de 27/11/2026 às 00:43:15 BRT com dados: total geral ESTIMADO USD0,00, status Pendente; grupos observados cerca de US$1,51 antes de créditos e créditos correspondentes. Ainda parcial, sem fatura liquidada ou bruto final. Nenhum dado em 52/72 é histórico superado.",
+    "budget": "Budget criado após a limpeza, US$2 mensal e três alertas. Console confirmou 1 de 1 destinatário Verified em 27/11 por volta de 00:42 BRT. Não houve teste de disparo/recebimento de alerta de custo; o e-mail confirmado foi de verificação.",
+    "estimativa": "18h57m56s, base aproximada de US$1,99 antes de créditos e adicionais. Não faturado e sem garantia de total bruto inferior a US$2.",
+    "ambiente": "Stack DELETE_COMPLETE às 22:33:47 BRT, dois buckets removidos, EC2 encerradas e verificações diretas concluídas (56–70). Site offline após exclusão.",
+    "excecao_https": "Restaurada para Fazer upgrade das conexões para HTTPS somente no hostname do ALB, mantendo Shields geral ativo (71).",
+    "inventario": "53–55 documentam o inventário anterior à limpeza; 56–70 documentam encerramento e verificações. cf-templates, VPC default e usuário/policies de preparação fora da stack permaneceram. O Budget AV3-Site-VPC-US2, criado posteriormente, também foi mantido."
+  },
+  "billing_observado": {
+    "acesso": "Novo login root autorizado e concluído pelo usuário; sem credenciais inseridas pelo agente",
+    "plano": "Gratuito",
+    "upgrade_realizado": false,
+    "aviso_creditos": "Créditos cobrem os custos do plano gratuito conforme aviso do console",
+    "dados_uso": "Dados disponíveis, ainda parciais e sujeitos a atualização; 11 serviços listados na fatura",
+    "fatura": {
+      "periodo": "novembro de 2026",
+      "atualizacao": "2026-11-27T00:43:15-03:00",
+      "rotulo": "Total geral estimado",
+      "usd": "0.00",
+      "status": "Pendente",
+      "provedor": "Amazon AWS Serviços Brasil Ltda.",
+      "servicos_no_historico": 11,
+      "detalhamento": "Dados e créditos disponíveis, ainda parciais",
+      "antes_creditos_grupos_observados_usd": "1.51",
+      "creditos_grupos_observados_usd": "-1.51",
+      "interpretacao": "Total líquido estimado USD0,00 após créditos, com status Pendente. Não é fatura liquidada nem custo bruto final; os dados ainda não cobrem toda a duração da stack."
+    },
+    "budget_criado": true,
+    "budget_formulario": {
+      "nome": "AV3-Site-VPC-US2",
+      "periodo": "Mensal recorrente",
+      "usd": "2.00",
+      "salvo": true,
+      "alertas": [
+        "Custo real >85%",
+        "Custo real >100%",
+        "Custo previsto >100%"
+      ],
+      "destino": "Configurado, endereço omitido",
+      "verificacao": "Verified, 1 de 1 verificado; alerta de custo não provocado/comprovado"
+    },
+    "captura_51_horario": "26/11/2026 13:16 BRT",
+    "captura_52_horario": "26/11/2026 19:10:05 BRT",
+    "fatura_1910": {
+      "periodo": "novembro de 2026",
+      "atualizacao": "2026-11-26T19:10:05-03:00",
+      "rotulo": "Total geral estimado",
+      "usd": "0.00",
+      "detalhamento": "Nenhum dado",
+      "interpretacao": "Provisório; não custo final nem prova de consumo bruto zero"
+    },
+    "captura_72_horario": "26/11/2026 22:42:10 BRT",
+    "budget_formulario_historico": {
+      "nome": "vpc-lab-efraim-usd2",
+      "periodo": "Mensal",
+      "usd": "2.00",
+      "salvo": false,
+      "alertas": [
+        "85% real",
+        "100% real",
+        "100% previsto"
+      ],
+      "excluir": [
+        "créditos",
+        "reembolsos"
+      ],
+      "email": "Não recebido; Budget não salvo"
+    },
+    "fatura_2242_historica": {
+      "periodo": "novembro de 2026",
+      "atualizacao": "2026-11-26T22:42:10-03:00",
+      "rotulo": "Total geral estimado",
+      "usd": "0.00",
+      "detalhamento": "Nenhum dado",
+      "interpretacao": "Provisório; não custo final nem prova de consumo bruto zero"
+    },
+    "grupos_observados": [
+      {
+        "grupo": "Elastic Compute Cloud",
+        "antes_creditos_usd": "0.95",
+        "credito_aws_free_tier_usd": "-0.95",
+        "liquido_usd": "0.00",
+        "itens": [
+          {
+            "item": "NAT Gateway",
+            "usd": "0.68",
+            "horas": 15,
+            "gb_processados": "0.009"
+          },
+          {
+            "item": "Linux t3.micro",
+            "usd": "0.25",
+            "horas_instancia": 24
+          },
+          {
+            "item": "EBS gp3",
+            "usd": "0.02",
+            "gb_mes": "0.222"
+          }
+        ]
+      },
+      {
+        "grupo": "Elastic Load Balancing",
+        "antes_creditos_usd": "0.34",
+        "credito_aws_free_tier_usd": "-0.34",
+        "liquido_usd": "0.00",
+        "horas_alb": 15,
+        "lcu_horas": "0.004"
+      },
+      {
+        "grupo": "Virtual Private Cloud IPv4",
+        "antes_creditos_usd": "0.22",
+        "credito_aws_free_tier_usd": "-0.22",
+        "liquido_usd": "0.00",
+        "horas_ipv4_em_uso": "43.059",
+        "horas_ipv4_ocioso": "0.086"
+      }
+    ],
+    "limitacao_dados": "Grupos regionais observados somam cerca de US$1,51 antes de créditos, compatíveis com o painel regional. NAT/ALB registram 15 horas e EC2 24 horas-instância, abaixo da execução completa; não extrapolar para custo bruto final. A base estimada de US$1,99 é cálculo separado, não valor faturado.",
+    "captura_77_horario": "27/11/2026 00:43:15 BRT"
+  },
+  "inventario_antes_encerramento": {
+    "referencia": "26/11/2026, por volta de 19:13 BRT",
+    "stack": {
+      "nome": "site-vpc-lab-efraim",
+      "estado": "CREATE_COMPLETE",
+      "recursos_registrados": 33,
+      "captura": "55-pilha-33-recursos-antes-encerramento.png"
+    },
+    "bucket_atual": {
+      "nome": "site-vpc-lab-efraim-sitebucket-dvscogfuc4mw",
+      "entradas_raiz": [
+        "index.html",
+        "sobre.html",
+        "style.css",
+        "teste.html",
+        "v2/"
+      ],
+      "observacao": "v2/ é prefixo/pasta; esta captura não é um inventário recursivo.",
+      "captura": "53-inventario-bucket-atual-antes-limpeza.png"
+    },
+    "bucket_retido": {
+      "nome": "site-vpc-lab-efraim-sitebucket-wa6czrtnndxi",
+      "arquivos_raiz": [
+        "index.html",
+        "sobre.html",
+        "style.css"
+      ],
+      "captura": "54-inventario-bucket-retido-antes-limpeza.png"
+    },
+    "exclusao_autorizada": false,
+    "exclusao_executada": false,
+    "estado_dialogo_informado": "Diálogo aberto sem preencher ou enviar; confirmação específica solicitada e ainda pendente"
+  },
+  "encerramento": {
+    "autorizacao": "Usuário respondeu OK após pergunta explícita identificando a stack e os dois buckets",
+    "autorizado": true,
+    "inicio": "2026-11-26T22:31:48-03:00",
+    "stack_estado": "DELETE_COMPLETE",
+    "stack_conclusao": "2026-11-26T22:33:47-03:00",
+    "vpc_conclusao": "2026-11-26T22:33:46-03:00",
+    "bucket_atual": {
+      "nome": "site-vpc-lab-efraim-sitebucket-dvscogfuc4mw",
+      "objetos_esvaziados": 5,
+      "falhas": 0,
+      "excluido": true
+    },
+    "bucket_retido": {
+      "nome": "site-vpc-lab-efraim-sitebucket-wa6czrtnndxi",
+      "objetos_esvaziados": 3,
+      "falhas": 0,
+      "excluido": true
+    },
+    "ec2": [
+      {
+        "id": "i-0fb0dee45cbd2cf77",
+        "estado": "Encerrado"
+      },
+      {
+        "id": "i-0f9deb0e4d5ae9821",
+        "estado": "Encerrado"
+      }
+    ],
+    "eventos_ui": {
+      "arquivo": "evidencias/encerramento-eventos-cloudformation.txt",
+      "eventos_recursos": 65,
+      "eventos_stack": 2,
+      "total_linhas_delete": 67,
+      "contagens": {
+        "DELETE_COMPLETE": 33,
+        "DELETE_IN_PROGRESS": 33,
+        "DELETE_SKIPPED": 1
+      },
+      "delete_failed": 0
+    },
+    "checagens_diretas": {
+      "S3_buckets": "Ambos removidos; cf-templates permaneceu (60)",
+      "EC2": "Ambas Encerrado (62)",
+      "EBS": "Nenhum volume em us-east-1, sem filtro (63)",
+      "ALB": "Nenhum load balancer (64)",
+      "TargetGroups": "Nenhum grupo de destino (65)",
+      "EIP": "Nenhum alocado (66)",
+      "endpoint": "Nenhum encontrado (67)",
+      "NAT": "nat-03d4cef3ccf58f316 em Deleted, registro histórico (68)",
+      "VPC": "VPC do laboratório ausente; default 172.31.0.0/16 preservada (69)",
+      "IAM": "Busca site-vpc-lab-efraim-WebRole sem correspondência; outras roles preservadas (70)"
+    },
+    "excecao_https_restaurada": true,
+    "site_offline": true,
+    "janela_fechada_confirmada": false,
+    "remanescentes_fora_stack": [
+      "Bucket cf-templates",
+      "VPC default 172.31.0.0/16",
+      "Usuário e policies de operador/boundary preparados fora da CloudFormation",
+      "Budget AV3-Site-VPC-US2, criado após a limpeza e mantido intencionalmente"
+    ]
+  },
+  "estimativa_encerramento": {
+    "inicio_stack": "2026-11-26T03:35:51-03:00",
+    "fim_stack": "2026-11-26T22:33:47-03:00",
+    "duracao": "18h57m56s",
+    "horas": 18.965555555555557,
+    "base_usd_hora": 0.10507777777777778,
+    "base_usd_aproximada": 1.9928584320987657,
+    "base_usd_arredondada": "1.99",
+    "interpretacao": "Estimativa da base de infraestrutura por 18h57m56s, antes de créditos e acrescida de tráfego/LCU/outros. Não é faturamento real, não reproduz o tempo exato de cada recurso nem a primeira tentativa e não garante total bruto abaixo de US$2."
+  },
+  "atualizacao_final": "2026-11-27T00:43:15-03:00",
+  "budget_observado": {
+    "nome": "AV3-Site-VPC-US2",
+    "criado": true,
+    "criacao_aproximada": "2026-11-27T00:37:00-03:00",
+    "captura_sucesso": "2026-11-27T00:37:30-03:00",
+    "criado_apos_limpeza": true,
+    "periodo": "Mensal",
+    "recorrente": true,
+    "usd": "2.00",
+    "tipo": "Orçamento de custos",
+    "visualizacao": "Primary View",
+    "escopo": "Todos os produtos",
+    "vigencia_exibida": "2026-11-01",
+    "vigencia_nao_e_data_criacao": true,
+    "alertas": [
+      {
+        "tipo": "ACTUAL",
+        "comparacao": "GREATER_THAN",
+        "percentual": 85,
+        "usd": "1.70"
+      },
+      {
+        "tipo": "ACTUAL",
+        "comparacao": "GREATER_THAN",
+        "percentual": 100,
+        "usd": "2.00"
+      },
+      {
+        "tipo": "FORECASTED",
+        "comparacao": "GREATER_THAN",
+        "percentual": 100,
+        "usd": "2.00"
+      }
+    ],
+    "acoes_automaticas": [],
+    "destino": "Destinatário fornecido pelo usuário e persistido; endereço omitido da entrega",
+    "verificacao": {
+      "estado": "Verified",
+      "verificados": 1,
+      "total": 1,
+      "observado_aproximadamente": "2026-11-27T00:42:00-03:00",
+      "destino_habilitado_apos_verificacao": true,
+      "email_de_verificacao_recebido_e_confirmado_usuario": true,
+      "recebimento_de_alerta_de_custo_comprovado": false
+    },
+    "reenvio": {
+      "tentativas": 1,
+      "resultado": "Falhou com erro genérico",
+      "causa": "Não determinada"
+    },
+    "documentacao_oficial": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-email-recipients.html",
+    "interpretacao_documentacao": "Pending aguarda confirmação. Apenas endereços verificados recebem alertas. O destinatário deve abrir o link e entrar na mesma conta AWS; há intervalo entre reenvios. Não foi atribuída causa certa ao erro genérico.",
+    "observacao_custo": "Painéis do Budget divergiram entre topo e histórico; não usados como total validado. Preferida a fatura estimada e pendente de 27/11 às 00:43:15, com detalhes e créditos.",
+    "verificacao_historica": {
+      "estado": "Pending",
+      "verificados": 0,
+      "total": 1,
+      "recebimento_ativo_comprovado": false,
+      "confirmacao_usuario": "Aguardando resposta"
+    },
+    "resumo": "AV3-Site-VPC-US2 criado em 27/11/2026, por volta de 00:37 BRT, após a limpeza. Orçamento de custo mensal recorrente de US$2, Primary View, todos os produtos. Alertas: custo real maior que 85% (US$1,70), custo real maior que 100% e previsto maior que 100% (US$2), sem ações automáticas. Após o usuário receber e confirmar a mensagem de verificação, o Console mostrou 1 de 1 destinatário verificado por volta de 00:42 BRT (76). O estado Pending de 75 e a falha genérica no reenvio são históricos superados; a causa do erro de reenvio não foi determinada. Nenhum alerta de custo foi provocado ou seu recebimento comprovado. A vigência 2026-11-01 é o início do período mensal, não a data efetiva de criação."
+  }
+}

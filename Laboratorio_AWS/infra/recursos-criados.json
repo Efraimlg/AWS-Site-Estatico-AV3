@@ -1,0 +1,17 @@
+{
+  "StackName": "site-vpc-lab-efraim",
+  "StackId": "arn:aws:cloudformation:us-east-1:485974700825:stack/site-vpc-lab-efraim/9f77f8f0-e963-11f1-a2ee-0affc388c435",
+  "StartedAt": "2026-11-26T03:35:51-03:00",
+  "ObservedStatus": "CREATE_COMPLETE",
+  "BucketName": "site-vpc-lab-efraim-sitebucket-dvscogfuc4mw",
+  "OldRetainedBucketName": "site-vpc-lab-efraim-sitebucket-wa6czrtnndxi",
+  "EndpointId": "vpce-0b03dd57a1f8b7eb2",
+  "PrivateRouteTableId": "rtb-00070363ccf0e46d6",
+  "VpcId": "vpc-052ac171d3fbae9bb",
+  "LoadBalancerArn": "arn:aws:elasticloadbalancing:us-east-1:485974700825:loadbalancer/app/site-v-LoadB-WDc2EcaUIo7V/754e6bc50e3997b3",
+  "SiteURL": "http://site-v-LoadB-WDc2EcaUIo7V-808707098.us-east-1.elb.amazonaws.com",
+  "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:485974700825:targetgroup/site-v-Targe-IJVQUO1IVIOV/da1245e671db32cd",
+  "WebAInstanceId": "i-0fb0dee45cbd2cf77",
+  "WebBInstanceId": "i-0f9deb0e4d5ae9821",
+  "NatGatewayId": "nat-03d4cef3ccf58f316"
+}

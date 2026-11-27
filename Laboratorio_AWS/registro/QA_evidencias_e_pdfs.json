@@ -1,0 +1,738 @@
+{
+  "pngs_originais": 80,
+  "pdfs": [
+    {
+      "arquivo": "Relatorio_AV3.pdf",
+      "paginas": 51,
+      "bytes": 10534344
+    },
+    {
+      "arquivo": "Respostas_AV3.pdf",
+      "paginas": 10,
+      "bytes": 93130
+    }
+  ],
+  "imagens": [
+    {
+      "arquivo": "evidencias/01-acesso-console-habilitado.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 226317,
+      "sha256": "bacf1bd3d60ee6457876aef3fdefb778d719f6fdab72d0d49613817fb1daef9a"
+    },
+    {
+      "arquivo": "evidencias/02-limite-ec2-criado.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 246874,
+      "sha256": "05d2944ffcb4a4c23ba2f0683971a914115de0f5c80b295306c95ef251bff84d"
+    },
+    {
+      "arquivo": "evidencias/03-politica-usuario-criada.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 246561,
+      "sha256": "f5194badec4bd48f7912731b771f3a74799c3321486cc63d3cd26b429b06b220"
+    },
+    {
+      "arquivo": "evidencias/04-permissoes-aguardando-confirmacao.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 119673,
+      "sha256": "db95997a37865e480e3a2701a6010a128731afe9c0e4e5cbc557510fe43a7594"
+    },
+    {
+      "arquivo": "evidencias/05-politica-atribuida-ao-usuario.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 228392,
+      "sha256": "61b8922aced0e89ed42a2d94c317572e689a0d3c8a8560f3ae76b6c46a1f9ed8"
+    },
+    {
+      "arquivo": "evidencias/06-revisao-pilha-modelo-e-nome.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 138565,
+      "sha256": "e4c02fee63c20bb58b073b3099d7a0928129cd6bd91593723fe1c864df7de6fd"
+    },
+    {
+      "arquivo": "evidencias/07-revisao-pilha-tags-e-opcoes.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 126754,
+      "sha256": "833fb296141db7e99b6f45b3200913cce25270181be0eec9555f458c35cc1c04"
+    },
+    {
+      "arquivo": "evidencias/08-revisao-final-antes-da-criacao.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 160773,
+      "sha256": "080aeb98c01ec5d5e78c8e3652981fc2b03e33a41790d0d108d27a98187b3642"
+    },
+    {
+      "arquivo": "evidencias/09-inicio-criacao-pilha.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 207443,
+      "sha256": "0c91bdf90876dbe1daa0df86e75e2294fd1204a85484e82b21608c1ae7f91d5c"
+    },
+    {
+      "arquivo": "evidencias/10-upload-site-concluido.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 139497,
+      "sha256": "fece524e7559962652dfa8a748a1001304b302d80bdb8aa582dfa0a082fbf08a"
+    },
+    {
+      "arquivo": "evidencias/11-falha-permissao-leitura-rede.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 183117,
+      "sha256": "5b5a79ce6ee824d2744e3e92c94187914b295ae4012fa3818443acf5f199ea72"
+    },
+    {
+      "arquivo": "evidencias/12-politica-leitura-rede-corrigida.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 232987,
+      "sha256": "3ba81e38b95c49a553c7411edf6e48011305fbdbee865f589a94bb5f3b19e5a3"
+    },
+    {
+      "arquivo": "evidencias/13-site-copiado-bucket-nova-pilha.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 133965,
+      "sha256": "05fbb9fda7477b21f4c4fac7012c363cf44ab315f63f082f682f29fe3e287d87"
+    },
+    {
+      "arquivo": "evidencias/14-pilha-criada-saidas.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 218166,
+      "sha256": "bfcc547cb7a6f92b8e434053522cc6c0e6c60575be9aeba771322198e49a7a77"
+    },
+    {
+      "arquivo": "evidencias/15-web-a-apache-e-site-validados.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 128489,
+      "sha256": "9616e861b32ade38fc6e43ba89e92fc16e6f8135037f766297bdf392b88e52c6"
+    },
+    {
+      "arquivo": "evidencias/16-web-b-apache-e-site-validados.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 130164,
+      "sha256": "f62eff88dbec083d69eb5f3ad44b245f93cc6db458f71f686910718cb864d8c4"
+    },
+    {
+      "arquivo": "evidencias/17-extra-web-b-status-arquivos-http.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 130754,
+      "sha256": "928748f6a7a165fd178f6a205c30ee41b09907b8d2199021a9601aa7c9de77d3"
+    },
+    {
+      "arquivo": "evidencias/18-extra-web-a-status-arquivos-http.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 179723,
+      "sha256": "e8a735e20fc6e9ee091eb3464522773bcdca3344d88478d16b5892adcb163a52"
+    },
+    {
+      "arquivo": "evidencias/19-target-group-dois-healthy.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 232579,
+      "sha256": "b7bead0d27e66829ca30178ccfbeb6fb9fe514ce98fc6276d6ade79b3fe7d78e"
+    },
+    {
+      "arquivo": "evidencias/20-endpoint-s3-disponivel.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 205664,
+      "sha256": "9a17b5da3662afea9632cc16e7386b41eac6bf720e83bfa5f926db353586018f"
+    },
+    {
+      "arquivo": "evidencias/21-rtb-private-rota-s3-e-nat.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 215435,
+      "sha256": "3a6cb40143f607c3243ea83a94e11d9204b73db53abecab8713905d5f49ef733"
+    },
+    {
+      "arquivo": "evidencias/22-experimento4-apache-web-a-parado.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 100926,
+      "sha256": "b90f78f2161b3f8d76216c4c2d03717c59ae44978879d18113b54179a388c24f"
+    },
+    {
+      "arquivo": "evidencias/23-extra-health-check-intervalo-limites.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 187936,
+      "sha256": "a9cd9135531559941889a05f3266b8d546b7f73bed62b7d44a19ff6ca0b90267"
+    },
+    {
+      "arquivo": "evidencias/24-experimento4-web-a-unhealthy-web-b-healthy.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 229666,
+      "sha256": "789704eb67f02578002276429227fdc740c199d6b32cd97470590a1a48a9dd9f"
+    },
+    {
+      "arquivo": "evidencias/25-experimento4-requisicoes-somente-web-b.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 133541,
+      "sha256": "5934bbf4c3a3d8a66f0dd8021f4fb15752e2ebf7e05859993aaf4eae426391e5"
+    },
+    {
+      "arquivo": "evidencias/26-experimento4-apache-web-a-restaurado.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 155343,
+      "sha256": "77c048cf74164f5ea94c5eb7d1c1ab12bc3557a8e7cbf13f45e4964846ccecd6"
+    },
+    {
+      "arquivo": "evidencias/27-experimento4-dois-healthy-restaurados.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 228668,
+      "sha256": "a9e245d70e3fa78783e08986e0fc033a2829e3dd7c97bdbf64c5910b9abe0ae6"
+    },
+    {
+      "arquivo": "evidencias/28-experimento1-balanceamento-seis-requisicoes.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 187413,
+      "sha256": "6f887512093015e6748721ae40ec4037e4ff53c6be189729c2b696c4826d9a8a"
+    },
+    {
+      "arquivo": "evidencias/29-diagnostico-brave-timeout-http.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 61389,
+      "sha256": "fe18b5da2be9452b69ca6a94fdd8c5cd6424b3863757b81c484895921571b1cf"
+    },
+    {
+      "arquivo": "evidencias/30-extra-s3-acesso-publico-bloqueado.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 230627,
+      "sha256": "09cc479f44f20021e48707070c74078fb778f10494e97bd5de83bb4cc33a68ad"
+    },
+    {
+      "arquivo": "evidencias/31-experimento2-upload-v2.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 137591,
+      "sha256": "22b2c5c6d144da198035f6532413a54e8199ff7635b7b2e72e193127fe77b331"
+    },
+    {
+      "arquivo": "evidencias/32-experimento2-s3-v2-ec2-ainda-v1.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 157768,
+      "sha256": "407eed511a5340582b0e7a2593513d78dc3c3f86bbfdd215bfabb0aa2047aa16"
+    },
+    {
+      "arquivo": "evidencias/33-experimento2-web-a-v2-web-b-v1.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 249453,
+      "sha256": "d020b8c65d54bdae780bd0171d30e0f4e17a771be6a991f630659b3b3096b4f6"
+    },
+    {
+      "arquivo": "evidencias/34-experimento2-ambas-ec2-v2.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 173379,
+      "sha256": "4bf1464128b1f09d6f6c413f79351492a6e29b2468ffdd0b1fae0705d910c805"
+    },
+    {
+      "arquivo": "evidencias/35-experimento3-teste-criado-s3.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 139485,
+      "sha256": "bed96d00478e056c2833215502fc52eb4dbde4a6e2308f07ff17e57b54a20e7a"
+    },
+    {
+      "arquivo": "evidencias/36-experimento3-teste-ausente-na-ec2.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 274804,
+      "sha256": "438ae85b323b149043a4c4f900f4a8b3866246e96cee2c883cba33b3f4400ca3"
+    },
+    {
+      "arquivo": "evidencias/37-experimento3-politica-apenas-listbucket.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 167478,
+      "sha256": "832e82d94563c81b5740d0801d345903e88efc61aa7c37e840fdfc751a965e8a"
+    },
+    {
+      "arquivo": "evidencias/38-experimento3-getobject-negado.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 201201,
+      "sha256": "702f40c15a032b2795b877d39a476b7aec28d96cbc44badb8a63398a479299a7"
+    },
+    {
+      "arquivo": "evidencias/39-experimento3-politica-restaurada.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 208576,
+      "sha256": "c321841369ed64f7dc3eceaf8afa2c1cba90cde8c1004d9e974c81aa3698c93a"
+    },
+    {
+      "arquivo": "evidencias/40-experimento3-sync-restaurado-web-a.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 118314,
+      "sha256": "46142c4f26ee632c346410359c311485d4da53eebce47dff42975ac7083fb585"
+    },
+    {
+      "arquivo": "evidencias/41-experimento3-sync-restaurado-web-b.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 120815,
+      "sha256": "043401a17f9a4cb397446b84f844860f8770a1cbe121cdd6461b4aa47063e56b"
+    },
+    {
+      "arquivo": "evidencias/42-extra-ec2-duas-privadas-sem-ip-publico.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 190119,
+      "sha256": "3a5b5d8b19407aaa5f410dcf1a7fa72aed3c389a223532aa98dcead15ab01ec1"
+    },
+    {
+      "arquivo": "evidencias/43-diagnostico-brave-trocou-http-por-https.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 70152,
+      "sha256": "b5c826740ebdc5335a12e5df232f1a75bfe707b38059b7de4ad85234861e2547"
+    },
+    {
+      "arquivo": "evidencias/44-extra-billing-acesso-negado-iam.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 195354,
+      "sha256": "606cbeddc027364eaed791ad65afec2dbe8cf2c00d628c716d77d39e38e0db4d"
+    },
+    {
+      "arquivo": "evidencias/45-extra-dois-healthy-apos-experimento3.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 228926,
+      "sha256": "26293d92041854de02a6d6343fa29d15fb76b05f2e1c3f1dd09b7ffec23a8e1a"
+    },
+    {
+      "arquivo": "evidencias/46-extra-http-permitido-somente-no-site.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 102068,
+      "sha256": "708547a2e7a19002c8f74a9b14305fe8bd448078b106ade89dba37ea54819d49"
+    },
+    {
+      "arquivo": "evidencias/47-site-aberto-pelo-dns-alb-http.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 121502,
+      "sha256": "9b630bac31251825babf175f6c5d730e6477fd4a9dead277a15b0c15a3c0d53f"
+    },
+    {
+      "arquivo": "evidencias/48-extra-site-arquitetura-e-rodape.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 135930,
+      "sha256": "7e0dd806a8be09ce8187748e14a0c70efaf347ed17d65bc5b8bd657572337e7d"
+    },
+    {
+      "arquivo": "evidencias/49-extra-sobre-projeto-no-alb.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 143317,
+      "sha256": "158360806cd21071241ae9d1ade9618c5dcac7d7602136f2fa7ea420800fc93a"
+    },
+    {
+      "arquivo": "evidencias/50-extra-sobre-quatro-experimentos.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 153231,
+      "sha256": "4a899e5b19b730600c4ccc2c2114ec76ca9ba23fdf3dee55768b7eaa996ce251"
+    },
+    {
+      "arquivo": "evidencias/51-billing-root-plano-gratuito-dados-preparando.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 228797,
+      "sha256": "91ad283ed6fa3226b267cd24efca02025c37782334270f44a418e1f73e3f99df"
+    },
+    {
+      "arquivo": "evidencias/52-fatura-novembro-total-estimado-zero-sem-dados.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 207500,
+      "sha256": "7b57f1d811aaab3a4fc4f70ae235fe9be6cfa8a085c26186775f5aa564909f0f"
+    },
+    {
+      "arquivo": "evidencias/53-inventario-bucket-atual-antes-limpeza.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 186822,
+      "sha256": "9e0359d4270da2394b19150fa173764db6960ab4437ece817983cef723f30013"
+    },
+    {
+      "arquivo": "evidencias/54-inventario-bucket-retido-antes-limpeza.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 179166,
+      "sha256": "519836bc0455469ed8343f4dd53651db0dfc2da6fdc665bea5b086fdcdb1e7f0"
+    },
+    {
+      "arquivo": "evidencias/55-pilha-33-recursos-antes-encerramento.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 213719,
+      "sha256": "aa9aa4cfdb381826203fb837e1725f133b35d1cc0e9d936ea7c619bbe1ef6fb4"
+    },
+    {
+      "arquivo": "evidencias/56-encerramento-pilha-delete-in-progress.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 220341,
+      "sha256": "e02de865c9ac4224eacbd1e33015f44823bc188eacc382b2284f2d91f6f6b20a"
+    },
+    {
+      "arquivo": "evidencias/57-bucket-atual-esvaziado.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 138645,
+      "sha256": "eaeaf7d4982c5dcc565429f40bd595c677bc43bfa6d36db35ccecc456a367b92"
+    },
+    {
+      "arquivo": "evidencias/58-bucket-atual-excluido.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 154722,
+      "sha256": "b237e412477206c2282063f96858c6210a00748dd16213a369a3c3dc88dd7556"
+    },
+    {
+      "arquivo": "evidencias/59-bucket-anterior-esvaziado.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 139663,
+      "sha256": "cec4a7a19532cf8c6122b0bfded6103a0b752cc66da8f8eca50dd744552ebfba"
+    },
+    {
+      "arquivo": "evidencias/60-dois-buckets-laboratorio-removidos.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 150048,
+      "sha256": "b355e373364ea273ea216140926ae35c28162e6617c68dfde8ff2463a143f493"
+    },
+    {
+      "arquivo": "evidencias/61-pilha-delete-complete-eventos.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 225153,
+      "sha256": "2669050bcc12f54a7a30a66aa024ecdfcc6c4f5869fef7fc7520c8af73beb80a"
+    },
+    {
+      "arquivo": "evidencias/62-duas-ec2-encerradas.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 188267,
+      "sha256": "f518ad901153675b08ffe200094b6fd48b8bbd161770cdc20be5636ba4501688"
+    },
+    {
+      "arquivo": "evidencias/63-ebs-sem-volumes.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 178413,
+      "sha256": "fec36c47acee0a4e224c02a5187d0cc13809f1340434a5992697c380f182aab3"
+    },
+    {
+      "arquivo": "evidencias/64-sem-load-balancers.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 172808,
+      "sha256": "26372c88ab89ba33934e91ac61d39b473859733bcfb9f2816aeadbbfccff7ca1"
+    },
+    {
+      "arquivo": "evidencias/65-sem-grupos-de-destino.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 137629,
+      "sha256": "02c426188493bc9f6956940896d4e22cba4cb554aef4f47bb0faf9f1194869c0"
+    },
+    {
+      "arquivo": "evidencias/66-sem-ips-elasticos.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 154739,
+      "sha256": "d8212aade4998b2c17b71fb92ddfad0ba2f1eb9ad730addfca5513f282cdaee8"
+    },
+    {
+      "arquivo": "evidencias/67-sem-endpoints.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 171256,
+      "sha256": "5d039b10a5e8050aad65a121148a8346f64d77b16a58cdc190093a0ac0492425"
+    },
+    {
+      "arquivo": "evidencias/68-nat-gateway-excluido.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 183353,
+      "sha256": "27275c2e4f587cac2fa85689daee6e843dcc3e2006393b2b9e4601691e45fe4b"
+    },
+    {
+      "arquivo": "evidencias/69-vpc-laboratorio-removida-default-preservada.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 190404,
+      "sha256": "ce67262548520894fa1db0183d62232b7759d5d0b29241fa854ce971bf192c56"
+    },
+    {
+      "arquivo": "evidencias/70-role-ec2-laboratorio-removida.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 192322,
+      "sha256": "f7d23f6b92511ef22d3bdc402d2b0ac18e9032aa3dfba0b3b2e26e5663590f06"
+    },
+    {
+      "arquivo": "evidencias/71-brave-upgrade-https-restaurado.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 94544,
+      "sha256": "9d20f4e6d10762b27e376ab7e5f4d953678be8aade4e0f98b6fd2b30100c52ee"
+    },
+    {
+      "arquivo": "evidencias/72-fatura-apos-encerramento-estimado-zero-sem-dados.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 214992,
+      "sha256": "89edc12a77d42517920f0fe7fb9d4ad794b3e7e8f7218313387c92bcd02ad30d"
+    },
+    {
+      "arquivo": "evidencias/73-budget-us2-criado-com-sucesso.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 159165,
+      "sha256": "45a2cc6f872eaf2621fa677c280591d4d94462f1bae605bde0f3ef5f6d2bc786"
+    },
+    {
+      "arquivo": "evidencias/74-budget-tres-alertas-us2.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 175665,
+      "sha256": "24c29b1020eb2578bd0f3d5b75d9b7bdd64e2ebbea73097c2de24795955bb432"
+    },
+    {
+      "arquivo": "evidencias/75-budget-mensal-verificacao-pendente.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 195610,
+      "sha256": "dad3f043365ed8255a34c50c75bf7868b39872bfbf3490cb181398493e30b617"
+    },
+    {
+      "arquivo": "evidencias/76-budget-email-verificado.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 170052,
+      "sha256": "b6a2df2b3240af46c2f55c4015985bac984d959b159dce578418414973b99dc3"
+    },
+    {
+      "arquivo": "evidencias/77-fatura-novembro-atualizada-com-dados.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 224163,
+      "sha256": "d1748c524465405d07b92f5acd7935e8bcb698bfced68c6fd6f78734512ae6f3"
+    },
+    {
+      "arquivo": "evidencias/78-fatura-uso-ec2-creditos-aplicados.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 231113,
+      "sha256": "098d13b123ff581b350aa11865d22f6ceae06ab085860254c71b70fb33404f48"
+    },
+    {
+      "arquivo": "evidencias/79-fatura-uso-alb-creditos-aplicados.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 224890,
+      "sha256": "e9f5f3925e5fa7bf25100390bd8d2ce2bde2b21b925d326e6b4c1664a581db18"
+    },
+    {
+      "arquivo": "evidencias/80-fatura-uso-ipv4-creditos-aplicados.png",
+      "pixels": [
+        1920,
+        1032
+      ],
+      "bytes": 249106,
+      "sha256": "03ada2a64cbde3a0a550071920146587052698b3936236323fc45c07f182ebc9"
+    }
+  ],
+  "observacao": "Originais preservados. As capturas foram conferidas visualmente e os PDFs finais renderizados para revisão de layout. O pacote foi validado por CRC e SHA256 de cada arquivo; o manifesto não inclui seu próprio hash."
+}

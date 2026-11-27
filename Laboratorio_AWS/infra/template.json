@@ -1,0 +1,1003 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Laboratorio educacional: nova VPC, S3 privado, endpoint Gateway, EC2 privadas e ALB. Implantar em us-east-1. Recursos geram custos.",
+  "Resources": {
+    "Vpc": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.40.0.0/16",
+        "EnableDnsSupport": true,
+        "EnableDnsHostnames": true,
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "InternetGateway": {
+      "Type": "AWS::EC2::InternetGateway",
+      "Properties": {
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "igw-lab"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "GatewayAttachment": {
+      "Type": "AWS::EC2::VPCGatewayAttachment",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "InternetGatewayId": {
+          "Ref": "InternetGateway"
+        }
+      }
+    },
+    "PublicA": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.40.1.0/24",
+        "AvailabilityZone": {
+          "Fn::Select": [
+            0,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "subnet-public-a"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "PublicB": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.40.2.0/24",
+        "AvailabilityZone": {
+          "Fn::Select": [
+            1,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "subnet-public-b"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "AppA": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.40.11.0/24",
+        "AvailabilityZone": {
+          "Fn::Select": [
+            0,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "subnet-app-a"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "AppB": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.40.12.0/24",
+        "AvailabilityZone": {
+          "Fn::Select": [
+            1,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "subnet-app-b"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "DbA": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.40.21.0/24",
+        "AvailabilityZone": {
+          "Fn::Select": [
+            0,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "subnet-db-a"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "DbB": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "CidrBlock": "10.40.22.0/24",
+        "AvailabilityZone": {
+          "Fn::Select": [
+            1,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "subnet-db-b"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "PublicRouteTable": {
+      "Type": "AWS::EC2::RouteTable",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "rtb-public"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "PublicInternetRoute": {
+      "Type": "AWS::EC2::Route",
+      "Properties": {
+        "RouteTableId": {
+          "Ref": "PublicRouteTable"
+        },
+        "DestinationCidrBlock": "0.0.0.0/0",
+        "GatewayId": {
+          "Ref": "InternetGateway"
+        }
+      },
+      "DependsOn": "GatewayAttachment"
+    },
+    "PrivateRouteTable": {
+      "Type": "AWS::EC2::RouteTable",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "rtb-private"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "DbRouteTable": {
+      "Type": "AWS::EC2::RouteTable",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "rtb-db-isolated"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "PublicARouteAssociation": {
+      "Type": "AWS::EC2::SubnetRouteTableAssociation",
+      "Properties": {
+        "SubnetId": {
+          "Ref": "PublicA"
+        },
+        "RouteTableId": {
+          "Ref": "PublicRouteTable"
+        }
+      }
+    },
+    "PublicBRouteAssociation": {
+      "Type": "AWS::EC2::SubnetRouteTableAssociation",
+      "Properties": {
+        "SubnetId": {
+          "Ref": "PublicB"
+        },
+        "RouteTableId": {
+          "Ref": "PublicRouteTable"
+        }
+      }
+    },
+    "AppARouteAssociation": {
+      "Type": "AWS::EC2::SubnetRouteTableAssociation",
+      "Properties": {
+        "SubnetId": {
+          "Ref": "AppA"
+        },
+        "RouteTableId": {
+          "Ref": "PrivateRouteTable"
+        }
+      }
+    },
+    "AppBRouteAssociation": {
+      "Type": "AWS::EC2::SubnetRouteTableAssociation",
+      "Properties": {
+        "SubnetId": {
+          "Ref": "AppB"
+        },
+        "RouteTableId": {
+          "Ref": "PrivateRouteTable"
+        }
+      }
+    },
+    "DbARouteAssociation": {
+      "Type": "AWS::EC2::SubnetRouteTableAssociation",
+      "Properties": {
+        "SubnetId": {
+          "Ref": "DbA"
+        },
+        "RouteTableId": {
+          "Ref": "DbRouteTable"
+        }
+      }
+    },
+    "DbBRouteAssociation": {
+      "Type": "AWS::EC2::SubnetRouteTableAssociation",
+      "Properties": {
+        "SubnetId": {
+          "Ref": "DbB"
+        },
+        "RouteTableId": {
+          "Ref": "DbRouteTable"
+        }
+      }
+    },
+    "NatElasticIp": {
+      "Type": "AWS::EC2::EIP",
+      "Properties": {
+        "Domain": "vpc",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "eip-nat-lab"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      },
+      "DependsOn": "GatewayAttachment"
+    },
+    "NatGateway": {
+      "Type": "AWS::EC2::NatGateway",
+      "Properties": {
+        "AllocationId": {
+          "Fn::GetAtt": [
+            "NatElasticIp",
+            "AllocationId"
+          ]
+        },
+        "SubnetId": {
+          "Ref": "PublicA"
+        },
+        "ConnectivityType": "public",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "natgw-lab"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      },
+      "DependsOn": [
+        "PublicInternetRoute",
+        "PublicARouteAssociation"
+      ]
+    },
+    "PrivateNatRoute": {
+      "Type": "AWS::EC2::Route",
+      "Properties": {
+        "RouteTableId": {
+          "Ref": "PrivateRouteTable"
+        },
+        "DestinationCidrBlock": "0.0.0.0/0",
+        "NatGatewayId": {
+          "Ref": "NatGateway"
+        }
+      }
+    },
+    "SiteBucket": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "OwnershipControls": {
+          "Rules": [
+            {
+              "ObjectOwnership": "BucketOwnerEnforced"
+            }
+          ]
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              }
+            }
+          ]
+        },
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "site-lab"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "S3Endpoint": {
+      "Type": "AWS::EC2::VPCEndpoint",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "ServiceName": {
+          "Fn::Sub": "com.amazonaws.${AWS::Region}.s3"
+        },
+        "VpcEndpointType": "Gateway",
+        "RouteTableIds": [
+          {
+            "Ref": "PrivateRouteTable"
+          }
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "*",
+              "Resource": "*"
+            }
+          ]
+        },
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "vpce-s3-lab"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "WebRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "ec2.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore"
+          }
+        ],
+        "Policies": [
+          {
+            "PolicyName": "site-read-s3",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:ListBucket",
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "SiteBucket",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:GetObject",
+                  "Resource": {
+                    "Fn::Sub": "${SiteBucket.Arn}/*"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "role-web-ec2"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ],
+        "PermissionsBoundary": "arn:aws:iam::485974700825:policy/VpcLabWebBoundary"
+      }
+    },
+    "WebInstanceProfile": {
+      "Type": "AWS::IAM::InstanceProfile",
+      "Properties": {
+        "Roles": [
+          {
+            "Ref": "WebRole"
+          }
+        ]
+      }
+    },
+    "AlbSecurityGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "HTTP publico para ALB do laboratorio",
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "SecurityGroupIngress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "CidrIp": "0.0.0.0/0"
+          }
+        ],
+        "SecurityGroupEgress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "CidrIp": "10.40.0.0/16"
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "sg-alb"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "WebSecurityGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "HTTP somente do ALB; sem SSH",
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "SecurityGroupIngress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "SourceSecurityGroupId": {
+              "Ref": "AlbSecurityGroup"
+            }
+          }
+        ],
+        "SecurityGroupEgress": [
+          {
+            "IpProtocol": "-1",
+            "CidrIp": "0.0.0.0/0"
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "sg-web"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "WebA": {
+      "Type": "AWS::EC2::Instance",
+      "Properties": {
+        "ImageId": "{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}",
+        "InstanceType": "t3.micro",
+        "IamInstanceProfile": {
+          "Ref": "WebInstanceProfile"
+        },
+        "NetworkInterfaces": [
+          {
+            "DeviceIndex": "0",
+            "AssociatePublicIpAddress": false,
+            "SubnetId": {
+              "Ref": "AppA"
+            },
+            "GroupSet": [
+              {
+                "Ref": "WebSecurityGroup"
+              }
+            ]
+          }
+        ],
+        "MetadataOptions": {
+          "HttpEndpoint": "enabled",
+          "HttpTokens": "required",
+          "HttpPutResponseHopLimit": 1
+        },
+        "BlockDeviceMappings": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "VolumeSize": 8,
+              "VolumeType": "gp3",
+              "Encrypted": true,
+              "DeleteOnTermination": true
+            }
+          }
+        ],
+        "UserData": {
+          "Fn::Base64": {
+            "Fn::Sub": "#!/bin/bash\nset -euxo pipefail\n# Dependencias saem pelo NAT; arquivos do site usam o endpoint S3.\ndnf install -y httpd\nif ! command -v aws >/dev/null 2>&1; then dnf install -y awscli-2; fi\nif ! rpm -q amazon-ssm-agent >/dev/null 2>&1; then dnf install -y amazon-ssm-agent; fi\nsystemctl enable --now amazon-ssm-agent\ninstall -d -m 755 /var/www/html\ncat > /usr/local/bin/atualizar-site.sh <<'SITE_SCRIPT'\n#!/bin/bash\nset -euo pipefail\nBUCKET='${SiteBucket}'\naws s3 sync \"s3://$BUCKET\" /var/www/html --delete --region '${AWS::Region}'\nprintf 'Servidor: %s\\n' \"$(hostname -f)\" > /var/www/html/servidor.txt\nfind /var/www/html -type d -exec chmod 755 {} +\nfind /var/www/html -type f -exec chmod 644 {} +\nSITE_SCRIPT\nchmod 755 /usr/local/bin/atualizar-site.sh\nsystemctl enable --now httpd\n# Tentativas apenas na inicializacao. Nao atualiza automaticamente depois.\nfor attempt in $(seq 1 12); do\n  if /usr/local/bin/atualizar-site.sh && test -s /var/www/html/index.html; then\n    exit 0\n  fi\n  sleep 10\ndone\nprintf '%s\\n' 'Site ainda ausente. Envie os arquivos ao bucket e execute sudo /usr/local/bin/atualizar-site.sh pelo Session Manager.'\nexit 0\n"
+          }
+        },
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "web-a"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ],
+        "PropagateTagsToVolumeOnCreation": true
+      },
+      "DependsOn": [
+        "PrivateNatRoute",
+        "S3Endpoint",
+        "AppARouteAssociation"
+      ]
+    },
+    "WebB": {
+      "Type": "AWS::EC2::Instance",
+      "Properties": {
+        "ImageId": "{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}",
+        "InstanceType": "t3.micro",
+        "IamInstanceProfile": {
+          "Ref": "WebInstanceProfile"
+        },
+        "NetworkInterfaces": [
+          {
+            "DeviceIndex": "0",
+            "AssociatePublicIpAddress": false,
+            "SubnetId": {
+              "Ref": "AppB"
+            },
+            "GroupSet": [
+              {
+                "Ref": "WebSecurityGroup"
+              }
+            ]
+          }
+        ],
+        "MetadataOptions": {
+          "HttpEndpoint": "enabled",
+          "HttpTokens": "required",
+          "HttpPutResponseHopLimit": 1
+        },
+        "BlockDeviceMappings": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "VolumeSize": 8,
+              "VolumeType": "gp3",
+              "Encrypted": true,
+              "DeleteOnTermination": true
+            }
+          }
+        ],
+        "UserData": {
+          "Fn::Base64": {
+            "Fn::Sub": "#!/bin/bash\nset -euxo pipefail\n# Dependencias saem pelo NAT; arquivos do site usam o endpoint S3.\ndnf install -y httpd\nif ! command -v aws >/dev/null 2>&1; then dnf install -y awscli-2; fi\nif ! rpm -q amazon-ssm-agent >/dev/null 2>&1; then dnf install -y amazon-ssm-agent; fi\nsystemctl enable --now amazon-ssm-agent\ninstall -d -m 755 /var/www/html\ncat > /usr/local/bin/atualizar-site.sh <<'SITE_SCRIPT'\n#!/bin/bash\nset -euo pipefail\nBUCKET='${SiteBucket}'\naws s3 sync \"s3://$BUCKET\" /var/www/html --delete --region '${AWS::Region}'\nprintf 'Servidor: %s\\n' \"$(hostname -f)\" > /var/www/html/servidor.txt\nfind /var/www/html -type d -exec chmod 755 {} +\nfind /var/www/html -type f -exec chmod 644 {} +\nSITE_SCRIPT\nchmod 755 /usr/local/bin/atualizar-site.sh\nsystemctl enable --now httpd\n# Tentativas apenas na inicializacao. Nao atualiza automaticamente depois.\nfor attempt in $(seq 1 12); do\n  if /usr/local/bin/atualizar-site.sh && test -s /var/www/html/index.html; then\n    exit 0\n  fi\n  sleep 10\ndone\nprintf '%s\\n' 'Site ainda ausente. Envie os arquivos ao bucket e execute sudo /usr/local/bin/atualizar-site.sh pelo Session Manager.'\nexit 0\n"
+          }
+        },
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "web-b"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ],
+        "PropagateTagsToVolumeOnCreation": true
+      },
+      "DependsOn": [
+        "PrivateNatRoute",
+        "S3Endpoint",
+        "AppBRouteAssociation"
+      ]
+    },
+    "TargetGroup": {
+      "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "Protocol": "HTTP",
+        "Port": 80,
+        "TargetType": "instance",
+        "HealthCheckEnabled": true,
+        "HealthCheckProtocol": "HTTP",
+        "HealthCheckPort": "traffic-port",
+        "HealthCheckPath": "/",
+        "HealthCheckIntervalSeconds": 30,
+        "HealthCheckTimeoutSeconds": 5,
+        "HealthyThresholdCount": 2,
+        "UnhealthyThresholdCount": 2,
+        "Matcher": {
+          "HttpCode": "200"
+        },
+        "Targets": [
+          {
+            "Id": {
+              "Ref": "WebA"
+            },
+            "Port": 80
+          },
+          {
+            "Id": {
+              "Ref": "WebB"
+            },
+            "Port": 80
+          }
+        ],
+        "TargetGroupAttributes": [
+          {
+            "Key": "stickiness.enabled",
+            "Value": "false"
+          },
+          {
+            "Key": "load_balancing.algorithm.type",
+            "Value": "round_robin"
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "tg-web"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      }
+    },
+    "LoadBalancer": {
+      "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "Properties": {
+        "Type": "application",
+        "Scheme": "internet-facing",
+        "IpAddressType": "ipv4",
+        "Subnets": [
+          {
+            "Ref": "PublicA"
+          },
+          {
+            "Ref": "PublicB"
+          }
+        ],
+        "SecurityGroups": [
+          {
+            "Ref": "AlbSecurityGroup"
+          }
+        ],
+        "LoadBalancerAttributes": [
+          {
+            "Key": "deletion_protection.enabled",
+            "Value": "false"
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "alb-lab"
+          },
+          {
+            "Key": "Project",
+            "Value": "vpc-lab"
+          },
+          {
+            "Key": "Environment",
+            "Value": "lab"
+          }
+        ]
+      },
+      "DependsOn": [
+        "PublicInternetRoute",
+        "PublicARouteAssociation",
+        "PublicBRouteAssociation"
+      ]
+    },
+    "HttpListener": {
+      "Type": "AWS::ElasticLoadBalancingV2::Listener",
+      "Properties": {
+        "LoadBalancerArn": {
+          "Ref": "LoadBalancer"
+        },
+        "Port": 80,
+        "Protocol": "HTTP",
+        "DefaultActions": [
+          {
+            "Type": "forward",
+            "TargetGroupArn": {
+              "Ref": "TargetGroup"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "BucketName": {
+      "Description": "Bucket privado; envie somente o conteudo da pasta site",
+      "Value": {
+        "Ref": "SiteBucket"
+      }
+    },
+    "SiteURL": {
+      "Value": {
+        "Fn::Sub": "http://${LoadBalancer.DNSName}"
+      }
+    },
+    "WebAInstanceId": {
+      "Value": {
+        "Ref": "WebA"
+      }
+    },
+    "WebBInstanceId": {
+      "Value": {
+        "Ref": "WebB"
+      }
+    },
+    "EndpointId": {
+      "Value": {
+        "Ref": "S3Endpoint"
+      }
+    },
+    "PrivateRouteTableId": {
+      "Value": {
+        "Ref": "PrivateRouteTable"
+      }
+    },
+    "VpcId": {
+      "Value": {
+        "Ref": "Vpc"
+      }
+    },
+    "TargetGroupArn": {
+      "Value": {
+        "Ref": "TargetGroup"
+      }
+    },
+    "LoadBalancerArn": {
+      "Value": {
+        "Ref": "LoadBalancer"
+      }
+    },
+    "RetainedBucketNotice": {
+      "Value": "Ao excluir a stack, esvazie e exclua manualmente este bucket somente depois de salvar as evidencias."
+    }
+  }
+}

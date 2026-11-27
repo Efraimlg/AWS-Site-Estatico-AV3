@@ -1,0 +1,8 @@
+{
+  "data": "2026-11-26",
+  "fase1": "08:33:55 UTC-3: S3 index.html v2, web-a local v1, seis GETs ALB todos v1",
+  "fase2": "08:34:23 UTC-3: somente web-a sync; ALB mistura v1/v2 em oito GETs",
+  "fase3": "08:35:12 UTC-3: web-b sync; oito GETs ALB todos v2",
+  "upload": "usuario selecionou pasta v2, um arquivo v2/index.html; copiado pelo console para raiz do bucket com sucesso",
+  "observacao": "teste.html local do pacote não foi enviado; será criado no próprio S3 usando cópia/renomeação de artefato do laboratório"
+}

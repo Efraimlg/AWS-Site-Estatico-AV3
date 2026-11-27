@@ -1,0 +1,85 @@
+{
+  "referencia": "2026-11-26, us-east-1, Linux sob demanda",
+  "inicio": "2026-11-26T03:35:51-03:00",
+  "fim": "2026-11-26T22:33:47-03:00",
+  "duracao": "18h57m56s",
+  "horas": 18.965555555555557,
+  "componentes_base_usd_hora": {
+    "2_EC2_t3_micro_2_x_0_0104": 0.0208,
+    "16_GiB_EBS_gp3_0_08_por_GiB_mes_dividido_720h": 0.0017777777777777779,
+    "1_NAT_gateway": 0.045,
+    "1_ALB": 0.0225,
+    "3_IPv4_publicos_1_NAT_mais_2_ALB": 0.015
+  },
+  "base_usd_hora": 0.10507777777777778,
+  "base_usd_periodo": 1.9928584320987657,
+  "adicionais_nao_mensurados": [
+    "Tráfego processado pelo NAT: US$0,045/GB",
+    "ALB: US$0,008/LCU-hora",
+    "Armazenamento e requisições S3",
+    "Transferência de dados e eventuais demais cobranças"
+  ],
+  "fontes_oficiais_aws_referenciadas": [
+    "https://aws.amazon.com/ec2/pricing/on-demand/",
+    "https://aws.amazon.com/ebs/pricing/",
+    "https://aws.amazon.com/vpc/pricing/",
+    "https://aws.amazon.com/elasticloadbalancing/pricing/",
+    "https://aws.amazon.com/s3/pricing/"
+  ],
+  "fatura_observada": {
+    "periodo": "novembro de 2026",
+    "atualizacao": "2026-11-27T00:43:15-03:00",
+    "rotulo": "Total geral estimado",
+    "usd": "0.00",
+    "status": "Pendente",
+    "provedor": "Amazon AWS Serviços Brasil Ltda.",
+    "servicos_no_historico": 11,
+    "detalhamento": "Dados e créditos disponíveis, ainda parciais",
+    "antes_creditos_grupos_observados_usd": "1.51",
+    "creditos_grupos_observados_usd": "-1.51",
+    "interpretacao": "Total líquido estimado USD0,00 após créditos, com status Pendente. Não é fatura liquidada nem custo bruto final; os dados ainda não cobrem toda a duração da stack."
+  },
+  "grupos_observados": [
+    {
+      "grupo": "Elastic Compute Cloud",
+      "antes_creditos_usd": "0.95",
+      "credito_aws_free_tier_usd": "-0.95",
+      "liquido_usd": "0.00",
+      "itens": [
+        {
+          "item": "NAT Gateway",
+          "usd": "0.68",
+          "horas": 15,
+          "gb_processados": "0.009"
+        },
+        {
+          "item": "Linux t3.micro",
+          "usd": "0.25",
+          "horas_instancia": 24
+        },
+        {
+          "item": "EBS gp3",
+          "usd": "0.02",
+          "gb_mes": "0.222"
+        }
+      ]
+    },
+    {
+      "grupo": "Elastic Load Balancing",
+      "antes_creditos_usd": "0.34",
+      "credito_aws_free_tier_usd": "-0.34",
+      "liquido_usd": "0.00",
+      "horas_alb": 15,
+      "lcu_horas": "0.004"
+    },
+    {
+      "grupo": "Virtual Private Cloud IPv4",
+      "antes_creditos_usd": "0.22",
+      "credito_aws_free_tier_usd": "-0.22",
+      "liquido_usd": "0.00",
+      "horas_ipv4_em_uso": "43.059",
+      "horas_ipv4_ocioso": "0.086"
+    }
+  ],
+  "limitacoes": "Estimativa base antes de créditos e mais adicionais; não é faturamento real e não garante total bruto inferior a US$2. O IPv4 do NAT foi contado uma única vez. Dois IPv4 do ALB são a base usada, sujeita ao consumo real. A duração da stack não reproduz o segundo exato de vida de cada recurso, arredondamentos de cobrança ou a primeira tentativa falhada. A fatura de 27/11 às 00:43:15 tem dados parciais: cerca de US$1,51 antes de créditos e créditos correspondentes, total ESTIMADO USD0,00 e status Pendente, sem custo bruto final ou fatura liquidada."
+}

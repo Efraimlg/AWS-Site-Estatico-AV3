@@ -1,0 +1,67 @@
+2071 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:47 UTC-0300 site-vpc-lab-efraim Abre em uma nova guia. success DELETE_COMPLETE - - -
+2083 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:46 UTC-0300 Vpc Abre em uma nova guia. success DELETE_COMPLETE - - -
+2095 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:45 UTC-0300 Vpc Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2107 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:44 UTC-0300 PublicA Abre em uma nova guia. success DELETE_COMPLETE - - -
+2119 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:44 UTC-0300 PublicRouteTable success DELETE_COMPLETE - - -
+2129 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:43 UTC-0300 PublicRouteTable info DELETE_IN_PROGRESS - - -
+2139 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:43 UTC-0300 PublicA Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2151 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:42 UTC-0300 PublicARouteAssociation success DELETE_COMPLETE - - -
+2161 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:33 UTC-0300 PublicB Abre em uma nova guia. success DELETE_COMPLETE - - -
+2173 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:31 UTC-0300 InternetGateway Abre em uma nova guia. success DELETE_COMPLETE - - -
+2185 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:31 UTC-0300 PublicB Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2197 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:30 UTC-0300 PublicBRouteAssociation success DELETE_COMPLETE - - -
+2207 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:30 UTC-0300 InternetGateway Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2219 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:30 UTC-0300 GatewayAttachment success DELETE_COMPLETE - - -
+2229 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:28 UTC-0300 GatewayAttachment info DELETE_IN_PROGRESS - - -
+2239 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:28 UTC-0300 NatElasticIp Abre em uma nova guia. success DELETE_COMPLETE - - -
+2251 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:27 UTC-0300 PublicInternetRoute success DELETE_COMPLETE - - -
+2261 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:26 UTC-0300 NatElasticIp Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2273 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:26 UTC-0300 PublicARouteAssociation info DELETE_IN_PROGRESS - - -
+2283 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:26 UTC-0300 PublicInternetRoute info DELETE_IN_PROGRESS - - -
+2293 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:33:26 UTC-0300 NatGateway success DELETE_COMPLETE - - -
+2303 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:55 UTC-0300 AlbSecurityGroup Abre em uma nova guia. success DELETE_COMPLETE - - -
+2315 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:53 UTC-0300 PublicBRouteAssociation info DELETE_IN_PROGRESS - - -
+2325 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:53 UTC-0300 AlbSecurityGroup Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2337 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:53 UTC-0300 LoadBalancer Abre em uma nova guia. success DELETE_COMPLETE - - -
+2349 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:45 UTC-0300 AppB Abre em uma nova guia. success DELETE_COMPLETE - - -
+2361 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:44 UTC-0300 AppA Abre em uma nova guia. success DELETE_COMPLETE - - -
+2373 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:44 UTC-0300 PrivateRouteTable success DELETE_COMPLETE - - -
+2383 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:43 UTC-0300 PrivateRouteTable info DELETE_IN_PROGRESS - - -
+2393 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:43 UTC-0300 AppA Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2405 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:43 UTC-0300 AppB Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2417 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:43 UTC-0300 AppARouteAssociation success DELETE_COMPLETE - - -
+2427 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:43 UTC-0300 AppBRouteAssociation success DELETE_COMPLETE - - -
+2437 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:39 UTC-0300 SiteBucket Abre em uma nova guia. info DELETE_SKIPPED - - -
+2449 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:38 UTC-0300 WebRole Abre em uma nova guia. success DELETE_COMPLETE - - -
+2461 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:28 UTC-0300 NatGateway info DELETE_IN_PROGRESS - - -
+2471 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:28 UTC-0300 WebRole Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2483 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:28 UTC-0300 WebSecurityGroup Abre em uma nova guia. success DELETE_COMPLETE - - -
+2495 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:27 UTC-0300 S3Endpoint Abre em uma nova guia. success DELETE_COMPLETE - - -
+2507 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:27 UTC-0300 PrivateNatRoute success DELETE_COMPLETE - - -
+2517 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:27 UTC-0300 WebInstanceProfile success DELETE_COMPLETE - - -
+2527 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:26 UTC-0300 AppARouteAssociation info DELETE_IN_PROGRESS - - -
+2537 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:26 UTC-0300 AppBRouteAssociation info DELETE_IN_PROGRESS - - -
+2547 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:26 UTC-0300 S3Endpoint Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2559 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:26 UTC-0300 WebInstanceProfile info DELETE_IN_PROGRESS - - -
+2569 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:26 UTC-0300 PrivateNatRoute info DELETE_IN_PROGRESS - - -
+2579 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:26 UTC-0300 WebSecurityGroup Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2591 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:26 UTC-0300 WebB Abre em uma nova guia. success DELETE_COMPLETE - - -
+2603 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:26 UTC-0300 WebA Abre em uma nova guia. success DELETE_COMPLETE - - -
+2615 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:09 UTC-0300 DbB Abre em uma nova guia. success DELETE_COMPLETE - - -
+2627 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:08 UTC-0300 DbA Abre em uma nova guia. success DELETE_COMPLETE - - -
+2639 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:08 UTC-0300 DbRouteTable success DELETE_COMPLETE - - -
+2649 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:07 UTC-0300 DbRouteTable info DELETE_IN_PROGRESS - - -
+2659 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:07 UTC-0300 DbB Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2671 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:07 UTC-0300 DbA Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2683 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:07 UTC-0300 DbBRouteAssociation success DELETE_COMPLETE - - -
+2693 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:32:07 UTC-0300 DbARouteAssociation success DELETE_COMPLETE - - -
+2703 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:31:53 UTC-0300 WebB Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2715 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:31:53 UTC-0300 WebA Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2727 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:31:53 UTC-0300 TargetGroup Abre em uma nova guia. success DELETE_COMPLETE - - -
+2739 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:31:52 UTC-0300 TargetGroup Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2751 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:31:52 UTC-0300 LoadBalancer Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2763 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:31:51 UTC-0300 HttpListener Abre em uma nova guia. success DELETE_COMPLETE - - -
+2775 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:31:50 UTC-0300 HttpListener Abre em uma nova guia. info DELETE_IN_PROGRESS - - -
+2787 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:31:50 UTC-0300 DbARouteAssociation info DELETE_IN_PROGRESS - - -
+2797 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:31:50 UTC-0300 DbBRouteAssociation info DELETE_IN_PROGRESS - - -
+2807 tree item (item da árvore) 5f71564b-4e76-41d6-845b-3569db2de381 2026-11-26 22:31:48 UTC-0300 site-vpc-lab-efraim Abre em uma nova guia. info DELETE_IN_PROGRESS - User Initiated -

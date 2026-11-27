@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projeto acadêmico de Efraim sobre publicação de um site estático em uma arquitetura privada na AWS.">
+  <title>Versão 2 - Meu site na nuvem | Efraim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header container">
+    <a class="brand" href="index.html" aria-label="Efraim, início"><span class="brand-mark" aria-hidden="true">E.</span><span>Efraim<span class="brand-caption">Engenharia de Software</span></span></a>
+    <nav aria-label="Navegação principal"><a href="index.html" aria-current="page">Início</a><a href="sobre.html">Sobre o projeto</a></nav>
+  </header>
+  <main id="conteudo">
+    <section class="hero container">
+      <p class="eyebrow">CLOUD COMPUTING · LABORATÓRIO AWS</p>
+      <h1>Versão 2<br>do meu site na <span>nuvem.</span></h1>
+      <p class="intro">Uma página simples para explorar uma arquitetura de verdade: conteúdo no S3, servidores privados e um único ponto de entrada.</p>
+      <div class="hero-actions"><a class="button" href="sobre.html">Conheça o projeto</a><p class="byline">Feito por <strong>Efraim</strong></p></div>
+    </section>
+    <section class="architecture container" aria-labelledby="arquitetura-titulo">
+      <div class="section-heading"><div><p class="eyebrow">DO NAVEGADOR AO CONTEÚDO</p><h2 id="arquitetura-titulo">O caminho de uma visita</h2></div><span class="region">Região do laboratório: us-east-1</span></div>
+      <ol class="flow">
+        <li><span class="flow-label">ENTRADA PÚBLICA</span><h3>Application<br>Load Balancer</h3><p>Recebe a visita e encaminha a requisição para uma instância saudável.</p></li>
+        <li><span class="flow-label">CAMADA PRIVADA</span><h3>web-a<br>e web-b</h3><p>Duas instâncias EC2 com Apache, em zonas de disponibilidade diferentes.</p></li>
+        <li><span class="flow-label">ORIGEM DO CONTEÚDO</span><h3>Bucket S3<br>privado</h3><p>Guarda os arquivos que as instâncias copiam pelo endpoint de gateway.</p></li>
+      </ol>
+      <p class="architecture-note">O ALB encaminha as visitas para as instâncias. O acesso ao S3 ocorre durante a sincronização dos arquivos; cada visita é atendida pela cópia local do site.</p>
+    </section>
+    <section class="learning container" aria-labelledby="aprendizado-titulo"><p class="eyebrow">APRENDER CONSTRUINDO</p><h2 id="aprendizado-titulo">Mais que colocar uma página no ar.</h2><p>Este projeto reúne redes, permissões e disponibilidade. A proposta é entender como cada peça participa da publicação e testar o que acontece quando o conteúdo muda ou um servidor para.</p><a class="text-link" href="sobre.html">Leia sobre os objetivos e os experimentos</a></section>
+  </main>
+  <footer class="site-footer container"><p>Efraim · Projeto acadêmico</p><p>Cloud Computing · Engenharia de Software</p></footer>
+</body>
+</html>

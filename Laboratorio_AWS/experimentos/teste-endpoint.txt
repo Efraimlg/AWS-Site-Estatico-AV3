@@ -1,0 +1,3 @@
+AV3 - arquivo novo para o experimento de política do endpoint S3.
+Identificador: teste-endpoint-av3-2026-11-26.
+Este objeto deve ser enviado somente na etapa do experimento; sua leitura real será verificada nas instâncias.

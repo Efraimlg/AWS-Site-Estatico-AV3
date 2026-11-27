@@ -1,0 +1,68 @@
+VALIDACAO HTTP PUBLICA APOS RESTAURACAO DO EXPERIMENTO 3
+Inicio UTC-03:00: 2026-11-26T12:58:06-03:00
+Metodo: GET anonimo curl.exe --noproxy *, DNS atual, conexoes independentes; sem UI, credenciais ou API AWS.
+A validacao HTTP observa o conteudo publicado; nao consulta a politica real do endpoint.
+
+TESTE: ALB /
+DATA=2026-11-26T12:58:06-03:00 | HTTP_CODE=200 | CURL_EXIT_CODE=0 | REMOTE_IP=3.218.212.253
+GET http://site-v-LoadB-WDc2EcaUIo7V-808707098.us-east-1.elb.amazonaws.com/
+CORPO_RELEVANTE_REAL:
+Titulo observado: Versão 2 - Meu site na nuvem | Efraim
+H1 observado: Versão 2 do meu site na  nuvem. 
+
+TESTE: ALB /teste.html
+DATA=2026-11-26T12:58:06-03:00 | HTTP_CODE=200 | CURL_EXIT_CODE=0 | REMOTE_IP=3.218.212.253
+GET http://site-v-LoadB-WDc2EcaUIo7V-808707098.us-east-1.elb.amazonaws.com/teste.html
+CORPO_RELEVANTE_REAL:
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projeto acadêmico de Efraim sobre publicação de um site estático em uma arquitetura privada na AWS.">
+  <title>Versão 2 - Meu site na nuvem | Efraim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header container">
+    <a class="brand" href="index.html" aria-label="Efraim, início"><span class="brand-mark" aria-hidden="true">E.</span><span>Efraim<span class="brand-caption">Engenharia de Software</span></span></a>
+    <nav aria-label="Navegação principal"><a href="index.html" aria-current="page">Início</a><a href="sobre.html">Sobre o projeto</a></nav>
+  </header>
+  <main id="conteudo">
+    <section class="hero container">
+      <p class="eyebrow">CLOUD COMPUTING · LABORATÓRIO AWS</p>
+      <h1>Versão 2<br>do meu site na <span>nuvem.</span></h1>
+      <p class="intro">Uma página simples para explorar uma arquitetura de verdade: conteúdo no S3, servidores privados e um único ponto de entrada.</p>
+      <div class="hero-actions"><a class="button" href="sobre.html">Conheça o projeto</a><p class="byline">Feito por <strong>Efraim</strong></p></div>
+    </section>
+    <section class="architecture container" aria-labelledby="arquitetura-titulo">
+      <div class="section-heading"><div><
+[Corpo real truncado apos1500caracteres para log pequeno.]
+
+TESTE: ALB /servidor.txt tentativa 1
+DATA=2026-11-26T12:58:06-03:00 | HTTP_CODE=200 | CURL_EXIT_CODE=0 | REMOTE_IP=3.218.212.253
+GET http://site-v-LoadB-WDc2EcaUIo7V-808707098.us-east-1.elb.amazonaws.com/servidor.txt
+CORPO_RELEVANTE_REAL:
+Servidor: ip-10-40-11-87.ec2.internal
+
+TESTE: ALB /servidor.txt tentativa 2
+DATA=2026-11-26T12:58:07-03:00 | HTTP_CODE=200 | CURL_EXIT_CODE=0 | REMOTE_IP=3.218.212.253
+GET http://site-v-LoadB-WDc2EcaUIo7V-808707098.us-east-1.elb.amazonaws.com/servidor.txt
+CORPO_RELEVANTE_REAL:
+Servidor: ip-10-40-12-219.ec2.internal
+
+TESTE: S3 Object URL anonima /index.html
+DATA=2026-11-26T12:58:07-03:00 | HTTP_CODE=403 | CURL_EXIT_CODE=0 | REMOTE_IP=52.217.73.248
+GET https://site-vpc-lab-efraim-sitebucket-dvscogfuc4mw.s3.us-east-1.amazonaws.com/index.html
+CORPO_RELEVANTE_REAL:
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>FY4R4MEZHY7JWP41</RequestId><HostId>diFg54J8tIVtFKyCwHhi2Az24q35enggLnJRH5pD9v1y/6n3KcC1ySTd7cBsI9fsvtAMTI9sQMo=</HostId></Error>
+
+RESUMO OBSERVADO:
+GETs executados: 5
+Hosts distintos em /servidor.txt: 2
+Host: ip-10-40-11-87.ec2.internal
+Host: ip-10-40-12-219.ec2.internal
+S3 HTTP403: True; AccessDenied no corpo: True
+Fim UTC-03:00: 2026-11-26T12:58:08-03:00
